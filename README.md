@@ -23,6 +23,21 @@ The working protocol records accepted design choices separately from questions
 that still need an explicit decision:
 
 - [Experiment protocol](docs/experiment-protocol.md)
+- [Smoke tests and launch sequence](docs/smoke-tests.md)
+
+## Initial smoke
+
+The current code tests the checkpoint boundary on SpireNet's synthetic game
+frames. It does not yet run the licensed game.
+
+```bash
+python -m pytest
+python scripts/smoke_tokenizer_boundary.py
+```
+
+The implementation pins official SpireNet as a Git submodule and freezes only
+its learned pre-Transformer token pipeline. Transformer and policy parameters
+start fresh. Linux CI runs the smoke with the supported PyTorch requirement.
 
 ## References
 

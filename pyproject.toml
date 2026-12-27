@@ -1,0 +1,26 @@
+[project]
+name = "drift-sts2"
+version = "0.1.0"
+description = "Controlled comparison of direct RL and privileged-teacher distillation in STS2"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0",
+  "torch>=2.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "third_party/spirenet/py"]
+testpaths = ["tests"]
+addopts = "-q"
