@@ -34,10 +34,11 @@ unknown module, the test fails for review.
 
 On 2026-12-27, the synthetic model smoke passed locally with a compatibility
 installation of PyTorch 2.2.2 on an Intel Mac. Current PyTorch releases do not
-provide that wheel. The Linux CI job is authoritative for the repository's
-declared PyTorch requirement (`torch>=2.7`) and publishes `smoke-result.json`.
-Passing on the compatibility installation is useful for development but is not
-a substitute for that Linux run.
+provide that wheel. The same tests and script also passed in the Linux
+`linux-cpu-smoke` GitHub Actions job with PyTorch 2.16.0+cpu. That job runs the
+repository's declared PyTorch requirement (`torch>=2.7`) and publishes
+`smoke-result.json`. Passing on the local compatibility installation is useful
+for development but the Linux run is the authoritative environment check.
 
 ## Stage 1: released checkpoint surgery
 
