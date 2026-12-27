@@ -103,13 +103,13 @@ def _root(name: str) -> str:
     return name.split(".", 1)[0]
 
 
-def classify_parameters(model: nn.Module) -> tuple[list[str], list[str]]:
-    """Return ``(token_encoder_names, trainable_names)`` in model order."""
+def classify_parameter_names(names: Iterable[str]) -> tuple[list[str], list[str]]:
+    """Classify an ordered parameter-name sequence into encoder and trainable sets."""
 
     token_encoder: list[str] = []
     trainable: list[str] = []
     unknown: list[str] = []
-    for name, _ in model.named_parameters():
+    for name in names:
         root = _root(name)
         if root in TOKEN_ENCODER_ROOTS:
             token_encoder.append(name)
@@ -131,6 +131,12 @@ def classify_parameters(model: nn.Module) -> tuple[list[str], list[str]]:
     return token_encoder, trainable
 
 
+def classify_parameters(model: nn.Module) -> tuple[list[str], list[str]]:
+    """Return ``(token_encoder_names, trainable_names)`` in model order."""
+
+    return classify_parameter_names(name for name, _ in model.named_parameters())
+
+
 def parameter_digest(parameter: torch.Tensor) -> str:
     """Hash a parameter's dtype-tagged CPU bytes."""
 
@@ -143,11 +149,16 @@ def parameter_digest(parameter: torch.Tensor) -> str:
     return digest.hexdigest()
 
 
-def _snapshot(model: nn.Module, names: Iterable[str]) -> FrozenSnapshot:
-    params = dict(model.named_parameters())
+def snapshot_parameters(
+    parameters: Mapping[str, torch.Tensor],
+    names: Iterable[str] | None = None,
+) -> FrozenSnapshot:
+    """Hash selected named tensors from a model or a checkpoint state dictionary."""
+
     entries: dict[str, dict[str, Any]] = {}
-    for name in names:
-        parameter = params[name]
+    selected = parameters.keys() if names is None else names
+    for name in selected:
+        parameter = parameters[name]
         entries[name] = {
             "sha256": parameter_digest(parameter),
             "shape": list(parameter.shape),
@@ -205,7 +216,7 @@ def install_frozen_token_encoder(
             new.copy_(old.to(device=new.device, dtype=new.dtype))
         new.requires_grad_(False)
 
-    snapshot = _snapshot(destination, destination_frozen)
+    snapshot = snapshot_parameters(dict(destination.named_parameters()), destination_frozen)
     snapshot.assert_unchanged(destination)
     return snapshot
 

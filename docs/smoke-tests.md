@@ -42,8 +42,21 @@ for development but the Linux run is the authoritative environment check.
 
 ## Stage 1: released checkpoint surgery
 
+The first two targets are Ironclad and Silent on STS2 v0.114.0, using the
+newest checkpoints compatible with the public SpireNet training code:
+
+- `IRONCLAD-S49-v41954-ema.pt` from SpireNet v2.1;
+- `SILENT-S35v3-v133333-ema.pt` from SpireNet v2.1.
+
+The released files have been downloaded and checksum-verified. The current
+freeze allowlist classified every EMA tensor without an unknown module, and
+the resulting digests are recorded under `manifests/`. SpireNet's v2.2 weights
+are newer but contain specialist control modules absent from the public
+training implementation; they are not usable for this experiment without a
+separate port.
+
 The next smoke must load one actual released SpireNet checkpoint and the game
-catalog with the matching vocabulary hash. It will:
+catalog with the matching vocabulary and catalog hashes. It will:
 
 - load the checkpoint without modifying it;
 - construct the fresh destination model with the same layout and model config;
@@ -52,10 +65,10 @@ catalog with the matching vocabulary hash. It will:
 - evaluate the frozen public encoder path before training;
 - train briefly and rerun the digest check.
 
-This stage is not implemented yet. It is blocked on selecting the first
-character/game-build checkpoint and gaining an execution environment with the
-licensed, matching game installation. Selection remains an experiment decision,
-not something the smoke should make implicitly.
+Character/checkpoint selection is complete. This stage requires an execution
+environment with the licensed, matching game installation because the public
+checkpoint contains weights and hash identifiers, not the game-derived catalog
+or compiled game assembly.
 
 ## Stage 2: cluster and GPU
 
