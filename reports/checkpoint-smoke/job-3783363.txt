@@ -1,0 +1,17 @@
+cpu-bind=MASK - improbablex008, task  0  0 [1568452]: mask 0x710000000000000071 set
+DRIFT-STS2 released-checkpoint smoke
+2026-12-28T14:30:12-05:00
+job_id=3783363
+hostname=improbablex008.csail.mit.edu
+repository=/data/scratch/meric/DRIFT-STS2
+git_commit=f5732b976172b94a4766ec60f014fc84272aa090
+python=/data/scratch/meric/DRIFT-STS2/.venv/bin/python
+checkpoint=checkpoints/IRONCLAD-S49-v41954-ema.pt
+vocab=third_party/spirenet/host/vocab/vocab.json
+catalog=third_party/spirenet/host/vocab/catalog.json
+localization=third_party/spirenet/host/game/fair-localization-eng.json
+MISSING: third_party/spirenet/host/vocab/catalog.json
+MISSING: third_party/spirenet/host/game/fair-localization-eng.json
+
+Prepare the licensed v0.114.0 inputs outside Git; see docs/cluster-relay.md.
+CHECKPOINT_SMOKE_STATUS=BLOCKED_MISSING_INPUT
