@@ -1,3 +1,3 @@
 [submodule "third_party/spirenet"]
 	path = third_party/spirenet
-	url = https://github.com/YuuLuo/spirenet.git
+	url = https://github.com/meric233/spirenet.git

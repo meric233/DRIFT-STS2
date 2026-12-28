@@ -21,12 +21,12 @@ else
   PYTHON="$(command -v python3 || true)"
 fi
 
-checkpoint="${DRIFT_CHECKPOINT:-checkpoints/IRONCLAD-S49-v41954-ema.pt}"
+checkpoint="${DRIFT_CHECKPOINT:-checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt}"
 vocab="${DRIFT_VOCAB:-third_party/spirenet/host/vocab/vocab.json}"
 catalog="${DRIFT_CATALOG:-third_party/spirenet/host/vocab/catalog.json}"
 localization="${DRIFT_LOCALIZATION:-third_party/spirenet/host/game/fair-localization-eng.json}"
 
-echo "DRIFT-STS2 released-checkpoint smoke"
+echo "DRIFT-STS2 v0.115 released-checkpoint smoke"
 date --iso-8601=seconds
 echo "job_id=${SLURM_JOB_ID:-unset}"
 echo "hostname=$(hostname)"
@@ -47,7 +47,7 @@ for path in "$PYTHON" "$checkpoint" "$vocab" "$catalog" "$localization"; do
 done
 if [[ $missing -ne 0 ]]; then
   echo
-  echo "Prepare the licensed v0.114.0 inputs outside Git; see docs/cluster-relay.md."
+  echo "Run scripts/prepare_v0115_assets.sh on the licensed inputs first; see docs/cluster-relay.md."
   echo "CHECKPOINT_SMOKE_STATUS=BLOCKED_MISSING_INPUT"
   exit 3
 fi

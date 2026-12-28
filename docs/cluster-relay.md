@@ -100,19 +100,10 @@ It constructs the released Ironclad model, installs its audited tokenizer in
 fresh Transformer networks, performs one direct update and one imitation
 update, and verifies that no frozen tensor changed.
 
-This model-construction smoke still does not start the game. It does require
-three v0.114.0 inputs generated from a licensed game installation:
-
-- `third_party/spirenet/host/vocab/catalog.json`;
-- `third_party/spirenet/host/game/fair-localization-eng.json`;
-- the installed .NET 9 runtime used by the SpireNet host build.
-
-The catalog is created by SpireHost's `--export-vocab` command, and the
-localization table is created by `prepare_game_dir.py`; see the upstream
-[build instructions](https://github.com/YuuLuo/spirenet#1-3-build-the-host-from-your-game).
-They are not part of the checkpoint or this repository. Keep them on shared
-scratch and point to them with `DRIFT_CATALOG` and `DRIFT_LOCALIZATION` if they
-are outside the default locations.
+This model-construction smoke still does not start a game rollout. It uses the
+v0.115.0 SpireNet host port and metadata-migrated checkpoints. Before submitting
+it, follow the exact asset-generation commands in
+[the v0.115 port guide](v0115-port.md).
 
 If the inputs are absent, the job exits with
 `CHECKPOINT_SMOKE_STATUS=BLOCKED_MISSING_INPUT` and lists the missing files. Do

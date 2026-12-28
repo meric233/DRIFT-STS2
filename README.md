@@ -26,6 +26,7 @@ that still need an explicit decision:
 - [Smoke tests and launch sequence](docs/smoke-tests.md)
 - [Slurm relay workflow](docs/cluster-relay.md)
 - [Game-version target](docs/game-version.md)
+- [v0.115.0 port and asset preparation](docs/v0115-port.md)
 
 ## Initial smoke
 
