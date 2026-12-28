@@ -70,6 +70,9 @@ environment with the licensed, matching game installation because the public
 checkpoint contains weights and hash identifiers, not the game-derived catalog
 or compiled game assembly.
 
+The executable job is `slurm/checkpoint-smoke.sbatch`. The cluster environment
+has already passed preflight on an RTX A6000 with PyTorch 2.8.0+cu128.
+
 ## Stage 2: cluster and GPU
 
 Use a short bounded Slurm allocation. Record in the run directory:

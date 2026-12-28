@@ -56,7 +56,35 @@ small report after checking that it contains no credentials.
 
 ## What comes after preflight
 
-The next repository change will add the released-checkpoint construction
-smoke. It needs the matching licensed game-derived catalog and localization
-tables, which are not contained in the public checkpoint. Keep those on shared
-scratch. Do not commit them.
+Cluster job `3768858` passed the preflight on an RTX A6000 48 GB with PyTorch
+2.8.0+cu128. Its report is
+`reports/preflight/job-3768858.txt`.
+
+The next job is:
+
+```bash
+sbatch --export=ALL,DRIFT_REPO="$PWD",DRIFT_PYTHON="$DRIFT_PYTHON" \
+  slurm/checkpoint-smoke.sbatch
+```
+
+It constructs the released Ironclad model, installs its audited tokenizer in
+fresh Transformer networks, performs one direct update and one imitation
+update, and verifies that no frozen tensor changed.
+
+This model-construction smoke still does not start the game. It does require
+three v0.114.0 inputs generated from a licensed game installation:
+
+- `third_party/spirenet/host/vocab/catalog.json`;
+- `third_party/spirenet/host/game/fair-localization-eng.json`;
+- the installed .NET 9 runtime used by the SpireNet host build.
+
+The catalog is created by SpireHost's `--export-vocab` command, and the
+localization table is created by `prepare_game_dir.py`; see the upstream
+[build instructions](https://github.com/YuuLuo/spirenet#1-3-build-the-host-from-your-game).
+They are not part of the checkpoint or this repository. Keep them on shared
+scratch and point to them with `DRIFT_CATALOG` and `DRIFT_LOCALIZATION` if they
+are outside the default locations.
+
+If the inputs are absent, the job exits with
+`CHECKPOINT_SMOKE_STATUS=BLOCKED_MISSING_INPUT` and lists the missing files. Do
+not commit the catalog, localization tables, or game assemblies.
