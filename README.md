@@ -25,6 +25,7 @@ that still need an explicit decision:
 - [Experiment protocol](docs/experiment-protocol.md)
 - [Smoke tests and launch sequence](docs/smoke-tests.md)
 - [Slurm relay workflow](docs/cluster-relay.md)
+- [Game-version target](docs/game-version.md)
 
 ## Initial smoke
 

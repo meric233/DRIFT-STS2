@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=drift-sts2-preflight
-#SBATCH --partition=vision-pulkitag-l40s
+#SBATCH --partition=vision-pulkitag-a6000
 #SBATCH --account=vision-pulkitag-urops
 #SBATCH --qos=vision-pulkitag-urops
 #SBATCH --gres=gpu:1
