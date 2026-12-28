@@ -27,6 +27,7 @@ that still need an explicit decision:
 - [Slurm relay workflow](docs/cluster-relay.md)
 - [Game-version target](docs/game-version.md)
 - [v0.115.0 port and asset preparation](docs/v0115-port.md)
+- [Slurm safety rules](docs/slurm-safety.md)
 
 ## Initial smoke
 
