@@ -22,7 +22,7 @@ export PATH="$DOTNET_ROOT:$PATH"
 
 PYTHON="${DRIFT_PYTHON:-$ROOT/.venv/bin/python}"
 source_checkpoint="$ROOT/checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt"
-run_dir="$ROOT/runs/drift-smoke-ironclad-ppo-v0115"
+run_dir="$ROOT/runs/drift-smoke-ironclad-ppo-v0115-r2"
 
 echo "DRIFT-STS2 v0.115 Ironclad PPO smoke"
 date --iso-8601=seconds

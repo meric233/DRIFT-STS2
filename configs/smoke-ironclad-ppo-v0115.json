@@ -1,5 +1,5 @@
 {
- "run_name": "drift-smoke-ironclad-ppo-v0115",
+ "run_name": "drift-smoke-ironclad-ppo-v0115-r2",
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
