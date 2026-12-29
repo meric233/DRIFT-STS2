@@ -1,0 +1,173 @@
+# DRIFT-STS2 implementation and decision record
+
+Last updated: 2026-12-29
+
+This is the consolidated operational record. The experiment protocol remains
+the research specification; this file records what was implemented, what was
+learned from real executions, and which decisions are still open.
+
+## Research question
+
+Under matched deployable inputs and full-pipeline resources, does direct PPO
+learn a more robust public-information policy than DAgger imitation of a
+teacher that observes additional hidden information?
+
+## Accepted decisions
+
+### Environment and scope
+
+- Primary environment: SpireNet's real game host running Slay the Spire 2.
+- Characters: Ironclad and Silent. Ironclad is the first implementation target.
+- Game build: v0.115.0, release commit `5b7e59a8`.
+- Training uses the unmodified original game distribution. Numerical card
+  changes are reserved for evaluation-only OOD experiments.
+- The licensed game stays outside Git at
+  `/data/scratch/meric/sts2-v115/Slay the Spire 2`.
+- The Windows installation contains `YunaNecrobinderSkin`. The preparation
+  script copies only an explicit assembly allowlist and verifies that no mod
+  or skin file enters the runtime directory.
+
+### Model initialization
+
+- Freeze the learned pre-Transformer tokenizer taken from a released SpireNet
+  checkpoint. This includes identity embeddings, catalog/static priors,
+  numeric input projections, relation/pooling modules, and other learned
+  modules that produce or refine initial entity tokens.
+- Do not copy the released contextual Transformer, action head, value heads,
+  or optimizer state into the new policy. They start fresh.
+- Direct PPO and the future public student receive the same frozen public
+  tokenizer and matched fresh Transformer initialization.
+- The privileged teacher keeps the same frozen public path and adds a separate
+  trainable private encoder. Private tokens are added alongside public tokens
+  in the teacher Transformer; hidden values are not routed through the frozen
+  public encoder.
+- Released SpireNet v2.1 weights are used because they are the newest weights
+  whose complete architecture is present in the public SpireNet implementation.
+  v2.2 inference weights require additional specialist control modules found in
+  SpireAdvisor but absent from the public trainer.
+
+### Privileged information
+
+- Hidden information may include only facts that exist before the current
+  action is selected and cannot be changed by that action.
+- The current ordered draw pile is a valid hidden fact. A future shuffled pile
+  whose contents or order depend on whether the current action exhausts a card
+  is not a fixed fact at the current decision.
+- Action-dependent futures are not given to the teacher as though they were
+  observations. The main experiment discards those variables initially.
+- Counterfactual forecasts for every action would be a different planning
+  experiment. If considered later, they must show expected outcomes over legal
+  randomness, not reveal the realized RNG outcome. They will not be mixed into
+  the primary privileged-teacher comparison without a separate decision.
+- Reward-related privilege is a priority. Actual engine fields must be audited:
+  only rewards, relics, encounters, or other content already generated
+  independently of the current action qualify.
+- An opaque seed or RNG counter is not a useful primary input. Structured
+  hidden facts exposed by the engine are required.
+
+### Training comparison
+
+- Use Drift's full-pipeline structure:
+  - Direct PPO receives the entire training budget.
+  - Two-phase training first trains and freezes a privileged teacher, then
+    trains the public student with DAgger over states visited by that student.
+- The primary comparison does not treat the teacher as free.
+- Drift's manuscript does not state a precise numeric teacher/student hour
+  split. The exact split for STS2 will be chosen only after measuring how
+  quickly each phase learns. It will then be fixed before final evaluation.
+- Direct and student deployable architectures are matched. The teacher is
+  allowed a separate private encoder because it receives different inputs.
+- A shared privileged training-only critic is proposed to match Drift's
+  asymmetric actor-critic design, but remains an open decision for STS2.
+
+### Logging
+
+- Use Weights & Biases for experiment tracking.
+- Track configuration, code revisions, frozen-tokenizer manifest, resource
+  allocation, decisions collected, PPO updates, losses, entropy, episode
+  outcomes, checkpoint lineage, and verification results.
+- Credentials never enter Git. Online versus offline synchronization and the
+  W&B entity/project must be selected before integration is enabled.
+
+## Implementation completed
+
+### v0.115 host port
+
+- Forked public SpireNet under `meric233/spirenet`, branch `drift-v0115`.
+- Built against the exact licensed v0.115 `sts2.dll` and game pack.
+- Applied the public v0.115 observation API changes: immediate damage
+  previews, AoE preview targeting, melody queries, ConductorsBaton state, and
+  WahBlast melody queries.
+- Adapted the veteran save profile to v0.115's per-mode win/loss statistics.
+- Bound the removal-priority table to the v0.115 vocabulary and verified all
+  700 card references.
+- Generated the licensed runtime directory, localization bundle, and catalog
+  on scratch. None are committed.
+
+### Vocabulary and checkpoint migration
+
+The v0.115 exporter produced vocabulary version 6 with hash `0x9237BD85` and
+catalog hash `0xC3168E62`.
+
+The append-only difference from v0.114.0 is:
+
+```text
+enum:StaticHoverTip: + Melody
+var_name:            + CalculatedBlockGains
+var_name:            + TunePower
+power:               + MOCK_AFTER_CARD_DRAWN_POWER (newly retired placeholder)
+```
+
+No existing entity ID changed, and no token-layout or static-prior input
+dimension moved. Migrated checkpoints retain all weights bit-identically:
+
+- Ironclad: 115 frozen encoder tensors and 105 fresh trainable tensors.
+- Silent: 66 frozen encoder tensors and 102 fresh trainable tensors.
+
+The machine-readable report is
+`reports/v0115/entity-compatibility.json`.
+
+### Real-game and training smokes
+
+- Synthetic tokenizer boundary: passed locally and in Linux CI.
+- Cluster preflight: passed on an RTX A6000 with Python 3.11.18, PyTorch
+  2.8.0+cu128, CUDA 12.8.
+- Released-checkpoint surgery: passed on the real v0.115 host. Job `3809599`
+  tokenized a real initial state, ran direct and imitation updates, and kept
+  all 115 frozen tensors unchanged.
+- Real rollout: job `3809736` played 20 legal Ironclad A10 decisions with the
+  migrated released policy and ended at the configured decision cap.
+- Ironclad PPO: job `3810123` collected 363 decisions, performed one update on
+  259 samples, and saved a checkpoint. Job `3810195` resumed it, completed a
+  second update, and retained all frozen tensors bit-identically.
+- Silent PPO: job `3810271` collected 336 decisions, performed one update on
+  275 samples, and retained all 66 frozen tensors bit-identically.
+
+Every successful PPO smoke used one A6000, eight CPUs, 32 GB RAM, one game
+environment, bounded 20-decision episodes, and a 20-minute Slurm ceiling. These
+are engineering tests, not experiment results.
+
+## Known failures and fixes
+
+- Initial checkpoint job `3783363` stopped because licensed inputs had not yet
+  been prepared. Expected result.
+- The first v0.115 build exposed changed save-profile APIs; fixed in the fork.
+- The first real-state smoke assumed the older synthetic frame generator; it
+  was replaced with a state produced by real SpireHost.
+- Job `3809599` then passed.
+- First Ironclad PPO job `3810085` failed before collection because
+  `removal-ratings.json` named the old vocabulary hash. All card references
+  were validated and only the version metadata was updated.
+- Job `3810123` then passed. Failed and successful reports are retained.
+
+## Still open
+
+- Exact set of action-independent reward/relic/encounter fields to expose,
+  starting from an engine data-flow audit.
+- Token schema for reward-related private inputs and their positional fields.
+- Whether Direct and teacher receive the same privileged training-only critic.
+- Pilot resource allocation and the eventual teacher/student budget split.
+- W&B entity, project, and online/offline authentication workflow.
+- DAgger implementation and its data/update scheduling.
+- Final experiment seeds, checkpoint selection, OOD perturbation family, and
+  statistical analysis.
