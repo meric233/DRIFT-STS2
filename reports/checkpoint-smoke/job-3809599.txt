@@ -1,0 +1,33 @@
+cpu-bind=MASK - improbablex005, task  0  0 [1809719]: mask 0xc0c0000000000000c0c set
+DRIFT-STS2 v0.115 released-checkpoint smoke
+2026-12-29T16:32:10-05:00
+job_id=3809599
+hostname=improbablex005.csail.mit.edu
+repository=/data/scratch/meric/DRIFT-STS2
+git_commit=08101b4b3695531687bda3d74aeea5fdaa02345d
+python=/data/scratch/meric/DRIFT-STS2/.venv/bin/python
+checkpoint=checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt
+vocab=third_party/spirenet/host/vocab/vocab.json
+catalog=third_party/spirenet/host/vocab/catalog.json
+localization=third_party/spirenet/host/game/fair-localization-eng.json
+{
+  "checkpoint": "IRONCLAD-S49-v41954-ema.pt",
+  "checkpoint_sha256": "232fa79f450d4ce8191e013d889d9a2157dddcee88bf3379ae7a052ce2a7ebdc",
+  "device": "cuda",
+  "direct_update": {
+    "frozen_unchanged": 115,
+    "loss": 1.1328035593032837,
+    "trainable_changed": 98
+  },
+  "frame_actions": 3,
+  "frame_step_id": 0,
+  "frozen_encoder_parameters": 115,
+  "gpu": "NVIDIA RTX A6000",
+  "imitation_update": {
+    "frozen_unchanged": 115,
+    "loss": 1.1240465641021729,
+    "trainable_changed": 94
+  },
+  "trainable_policy_parameters": 105
+}
+CHECKPOINT_SMOKE_STATUS=PASS
