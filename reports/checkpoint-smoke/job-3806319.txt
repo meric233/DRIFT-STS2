@@ -1,0 +1,28 @@
+cpu-bind=MASK - improbablex008, task  0  0 [2428491]: mask 0x3810000000000000381 set
+DRIFT-STS2 v0.115 released-checkpoint smoke
+2026-12-29T14:18:10-05:00
+job_id=3806319
+hostname=improbablex008.csail.mit.edu
+repository=/data/scratch/meric/DRIFT-STS2
+git_commit=cf788ee0b462e8b64e027d33419d178bcf55e0ec
+python=/data/scratch/meric/DRIFT-STS2/.venv/bin/python
+checkpoint=checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt
+vocab=third_party/spirenet/host/vocab/vocab.json
+catalog=third_party/spirenet/host/vocab/catalog.json
+localization=third_party/spirenet/host/game/fair-localization-eng.json
+Traceback (most recent call last):
+  File "/data/scratch/meric/DRIFT-STS2/scripts/smoke_released_checkpoint.py", line 205, in <module>
+    main()
+  File "/data/scratch/meric/DRIFT-STS2/scripts/smoke_released_checkpoint.py", line 171, in main
+    samples = [
+              ^
+  File "/data/scratch/meric/DRIFT-STS2/scripts/smoke_released_checkpoint.py", line 172, in <listcomp>
+    tokenizer.encode(parse_frame(random_frame(frame_gen, rng, Kind.COMBAT)))
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/tokenize.py", line 1517, in encode
+    return self.encode_batch((frame,)).sample(0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/tokenize.py", line 1554, in encode_batch
+    assert ok.all(), (
+           ^^^^^^^^
+AssertionError: frames with N_TABLES [16] for tokenizer.forecast=True calc=True allow_hidden=False structured_obs=True public_inputs_v2=True
+CHECKPOINT_SMOKE_STATUS=FAIL
