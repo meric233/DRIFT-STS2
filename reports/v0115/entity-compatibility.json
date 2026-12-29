@@ -1,0 +1,47 @@
+{
+  "added": {
+    "enum:StaticHoverTip": [
+      "Melody"
+    ],
+    "power": [
+      "MOCK_AFTER_CARD_DRAWN_POWER"
+    ],
+    "var_name": [
+      "CalculatedBlockGains",
+      "TunePower"
+    ]
+  },
+  "checkpoint_checks": [
+    {
+      "ema_tensors_bit_identical": 220,
+      "migrated": "/data/scratch/meric/DRIFT-STS2/checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt",
+      "new_catalog_hash": -1021931934,
+      "new_vocab_hash": -1841840763,
+      "old_catalog_hash": -1799481386,
+      "old_vocab_hash": -2099757099,
+      "original": "/data/scratch/meric/DRIFT-STS2/checkpoints/IRONCLAD-S49-v41954-ema.pt"
+    },
+    {
+      "ema_tensors_bit_identical": 168,
+      "migrated": "/data/scratch/meric/DRIFT-STS2/checkpoints/v0115/SILENT-S35v3-v133333-ema.pt",
+      "new_catalog_hash": -1021931934,
+      "new_vocab_hash": -1841840763,
+      "old_catalog_hash": -1799481386,
+      "old_vocab_hash": -2099757099,
+      "original": "/data/scratch/meric/DRIFT-STS2/checkpoints/SILENT-S35v3-v133333-ema.pt"
+    }
+  ],
+  "existing_entity_ids_changed": 0,
+  "new_catalog_hash": -1021931934,
+  "new_game_version": "v0.115.0",
+  "new_vocab_hash": -1841840763,
+  "new_vocab_version": 6,
+  "newly_retired": {
+    "power": [
+      "MOCK_AFTER_CARD_DRAWN_POWER"
+    ]
+  },
+  "old_game_version": "v0.114.0",
+  "old_vocab_hash": -2099757099,
+  "old_vocab_version": 4
+}
