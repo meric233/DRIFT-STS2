@@ -1,0 +1,31 @@
+cpu-bind=MASK - improbablex005, task  0  0 [1827294]: mask 0xf000000000000000f000 set
+DRIFT-STS2 v0.115 Ironclad PPO smoke
+2026-12-29T16:48:18-05:00
+job_id=3810085
+hostname=improbablex005.csail.mit.edu
+repository=/data/scratch/meric/DRIFT-STS2
+git_commit=a20b706d402fb0b1d1a92e2b0e387bd9acb9ae1d
+source_checkpoint=/data/scratch/meric/DRIFT-STS2/checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt
+run_dir=/data/scratch/meric/DRIFT-STS2/runs/drift-smoke-ironclad-ppo-v0115
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/train.py", line 2869, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/train.py", line 2865, in main
+    return Supervisor(cfg, resume=a.resume).run()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/train.py", line 2410, in __init__
+    rule = load_rule(self.sampling.vocab, cfg.tokenizer.removal_ratings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/removal.py", line 145, in load_rule
+    return RemovalRule(vocab, json.loads(Path(path).read_text(encoding="utf-8")))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/removal.py", line 92, in __init__
+    assert table["vocab_hash"] == vocab.hash, "removal table built for another vocabulary"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: removal table built for another vocabulary
+trainer_exit_code=1
+missing PPO checkpoint: /data/scratch/meric/DRIFT-STS2/runs/drift-smoke-ironclad-ppo-v0115/ckpt/latest.pt
+PPO_SMOKE_STATUS=FAIL
