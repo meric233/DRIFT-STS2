@@ -42,11 +42,11 @@ assert not any("YunaNecrobinderSkin" in p.name for p in game.rglob("*"))
 print("Verified prepared v0.115.0 inputs; no mod directory or skin was copied")
 PY
 
-if [[ -e "$UPSTREAM/host/publicized/sts2.dll" ]]; then
-  echo "host/publicized already exists; remove this generated directory before rerunning" >&2
-  exit 2
+if [[ -f "$UPSTREAM/host/publicized/sts2.dll" ]]; then
+  echo "Reusing generated host/publicized/sts2.dll"
+else
+  bash "$UPSTREAM/host/make-publicized.sh"
 fi
-bash "$UPSTREAM/host/make-publicized.sh"
 dotnet build "$UPSTREAM/host/SpireHost/SpireHost.csproj" -c Release \
   -nodeReuse:false -p:UseSharedCompilation=false
 
