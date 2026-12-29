@@ -57,8 +57,8 @@ This command performs these steps and stops at the first failure:
 3. creates `host/publicized/sts2.dll` for compilation only;
 4. builds the v0.115 SpireHost;
 5. exports the v0.115 vocabulary and catalog from the real game code;
-6. verifies that the released v0.115 vocabulary adds exactly one power key and
-   does not change an existing entity ID or token-layout region;
+6. verifies the exact append-only vocabulary difference and that no existing
+   entity ID or token-layout region changed;
 7. migrates the Ironclad and Silent v2.1 checkpoints to the v0.115
    vocabulary/catalog metadata without changing any EMA tensor;
 8. writes `reports/v0115/entity-compatibility.json`.
@@ -105,12 +105,34 @@ CHECKPOINT_SMOKE_STATUS=PASS
 
 Commit and push `reports/checkpoint-smoke/job-<job-id>.txt`.
 
+## Verified entity compatibility
+
+The real v0.115 exporter produced vocabulary version 6:
+
+```text
+vocab hash:   0x9237BD85
+catalog hash: 0xC3168E62
+```
+
+The append-only difference from the released v0.114.0 vocabulary is:
+
+```text
+enum:StaticHoverTip: + Melody
+var_name:            + CalculatedBlockGains
+var_name:            + TunePower
+power:               + MOCK_AFTER_CARD_DRAWN_POWER (newly retired placeholder)
+```
+
+No existing entity ID changed and no token-layout or static-prior input
+dimension moved. The migrated Ironclad and Silent checkpoints retain all 220
+and 168 EMA tensors bit-identically, respectively. The machine-readable record
+is `reports/v0115/entity-compatibility.json`.
+
 ## Compatibility claim
 
 The port applies the public v0.115 observation API changes needed by the
 SpireNet host: immediate damage previews, AoE preview targeting, melody state,
-ConductorsBaton state, and WahBlast melody queries. The v0.115 vocabulary adds
-only `MOCK_AFTER_CARD_DRAWN_POWER`; all existing entity IDs remain unchanged.
+ConductorsBaton state, and WahBlast melody queries.
 
 The primary experiment uses Ironclad and Silent. Full v0.115 semantic
 equivalence for every Fool-specific Calc6 behavior is not claimed by this
