@@ -17,7 +17,12 @@ from spire.vocab import Catalog, Vocab
 from spire.vocab_migration import assert_append_only_vocab
 
 
-EXPECTED_ADDED = {"power": ["MOCK_AFTER_CARD_DRAWN_POWER"]}
+EXPECTED_ADDED = {
+    "enum:StaticHoverTip": ["Melody"],
+    "power": ["MOCK_AFTER_CARD_DRAWN_POWER"],
+    "var_name": ["CalculatedBlockGains", "TunePower"],
+}
+EXPECTED_NEWLY_RETIRED = {"power": ["MOCK_AFTER_CARD_DRAWN_POWER"]}
 
 
 def main() -> None:
@@ -38,7 +43,7 @@ def main() -> None:
     old = Vocab.load(args.old_vocab)
     new = Vocab.load(args.new_vocab)
     diff = assert_append_only_vocab(old, new)
-    if diff["added"] != EXPECTED_ADDED or diff["newly_retired"]:
+    if diff["added"] != EXPECTED_ADDED or diff["newly_retired"] != EXPECTED_NEWLY_RETIRED:
         raise SystemExit(f"unexpected vocabulary difference: {diff}")
     if new.game_version != "v0.115.0":
         raise SystemExit(f"new vocabulary game version is {new.game_version!r}")

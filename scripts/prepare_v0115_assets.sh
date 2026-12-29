@@ -51,15 +51,20 @@ dotnet build "$UPSTREAM/host/SpireHost/SpireHost.csproj" -c Release \
   -nodeReuse:false -p:UseSharedCompilation=false
 
 EXPORT="$ROOT/artifacts/v0115/vocab-export"
-if [[ -e "$EXPORT" ]]; then
-  echo "$EXPORT already exists; refusing to overwrite generated vocabulary export" >&2
-  exit 2
-fi
 mkdir -p "$ROOT/artifacts/v0115" "$ROOT/reports/v0115" "$ROOT/checkpoints/v0115"
 HOST_BIN="$UPSTREAM/host/out/bin/SpireHost/release/SpireHost"
-"$HOST_BIN" --export-vocab "$EXPORT" --merge "$UPSTREAM/host/vocab/vocab.json" \
-  | tee "$ROOT/artifacts/v0115/vocab-export.txt"
+if [[ -f "$EXPORT/vocab.json" && -f "$EXPORT/catalog.json" ]]; then
+  echo "Reusing completed generated vocabulary export at $EXPORT"
+else
+  if [[ -e "$EXPORT" ]]; then
+    echo "$EXPORT exists but is incomplete; refusing to overwrite it" >&2
+    exit 2
+  fi
+  "$HOST_BIN" --export-vocab "$EXPORT" --merge "$UPSTREAM/host/vocab/vocab.json" \
+    | tee "$ROOT/artifacts/v0115/vocab-export.txt"
+fi
 
+cp "$EXPORT/vocab.json" "$UPSTREAM/host/vocab/vocab.json"
 cp "$EXPORT/catalog.json" "$UPSTREAM/host/vocab/catalog.json"
 dotnet build "$UPSTREAM/host/SpireHost/SpireHost.csproj" -c Release \
   -nodeReuse:false -p:UseSharedCompilation=false
