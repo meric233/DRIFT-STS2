@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "third_party/spirenet/py"))
 
-import numpy as np
 import torch
 
 from drift_sts2 import (
@@ -26,9 +25,7 @@ from drift_sts2 import (
     write_manifest,
 )
 from spire.model import ModelConfig, SpireNet
-from spire.proto import parse_frame
-from spire.schema import Kind
-from spire.synth import FrameGen, random_frame
+from spire.host import HostConfig, HostProcess, real_host_spec
 from spire.tokenize import Tokenizer, TokenizerConfig, batch_to
 from spire.train import build
 from spire.vocab import Catalog, Vocab
@@ -122,6 +119,7 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--seed", type=int, default=20261227)
+    parser.add_argument("--reset-flags", type=int, default=15131)
     args = parser.parse_args()
 
     missing = [
@@ -166,12 +164,29 @@ def main() -> None:
     student_snapshot = install_frozen_token_encoder(source, student)
     student = student.to(args.device)
 
-    rng = np.random.default_rng(args.seed)
-    frame_gen = FrameGen(vocab, catalog.hash)
-    samples = [
-        tokenizer.encode(parse_frame(random_frame(frame_gen, rng, Kind.COMBAT)))
-        for _ in range(2)
-    ]
+    args.manifest.parent.mkdir(parents=True, exist_ok=True)
+    host_spec = real_host_spec(ROOT / "third_party/spirenet/py/configs/hosts/linux.toml")
+    host = HostProcess(HostConfig(
+        command=host_spec.command,
+        env=host_spec.process_env(),
+        name=f"drift-smoke-{os.getpid()}",
+        verify_hashes=True,
+        expected_hashes=(int(vocab.hash), int(catalog.hash)),
+        start_timeout=120.0,
+        reset_timeout=60.0,
+        step_timeout=60.0,
+        log_path=str(args.manifest.parent / "spirehost.stderr.log"),
+    ))
+    try:
+        frame = host.reset(
+            args.seed,
+            [vocab.id("character", "IRONCLAD")],
+            ascension=10,
+            flags=args.reset_flags,
+        )
+    finally:
+        host.close()
+    samples = [tokenizer.encode(frame)]
     batch = batch_to(tokenizer.collate(samples), args.device)
 
     result = {
@@ -179,6 +194,8 @@ def main() -> None:
         "checkpoint_sha256": file_sha256(args.checkpoint),
         "device": args.device,
         "gpu": torch.cuda.get_device_name(0) if args.device == "cuda" else None,
+        "frame_step_id": frame.step_id,
+        "frame_actions": frame.n_actions,
         "frozen_encoder_parameters": len(direct_snapshot.entries),
         "trainable_policy_parameters": len(trainable_parameters(direct)),
         "direct_update": one_update(direct, direct_snapshot, batch),

@@ -13,6 +13,13 @@ set -uo pipefail
 ROOT="${DRIFT_REPO:-${SLURM_SUBMIT_DIR:-$(pwd)}}"
 cd "$ROOT" || exit 1
 
+export DOTNET_ROOT=/data/scratch/meric/dotnet
+export DOTNET_CLI_HOME=/data/scratch/meric/.dotnet-home
+export NUGET_PACKAGES=/data/scratch/meric/.nuget-packages
+export TMPDIR=/data/scratch/meric/tmp
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export PATH="$DOTNET_ROOT:$PATH"
+
 if [[ -n "${DRIFT_PYTHON:-}" ]]; then
   PYTHON="$DRIFT_PYTHON"
 elif [[ -x "$ROOT/.venv/bin/python" ]]; then
