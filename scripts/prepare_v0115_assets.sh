@@ -81,16 +81,16 @@ do
   source_checkpoint="$ROOT/checkpoints/$spec"
   migrated_checkpoint="$ROOT/checkpoints/v0115/$spec"
   [[ -f "$source_checkpoint" ]] || { echo "missing checkpoint: $source_checkpoint" >&2; exit 2; }
-  [[ ! -e "$migrated_checkpoint" ]] || {
-    echo "$migrated_checkpoint already exists; refusing to overwrite it" >&2
-    exit 2
-  }
-  "$PYTHON" -B "$UPSTREAM/py/scripts/migrate_vocab.py" \
-    --in "$source_checkpoint" \
-    --out "$migrated_checkpoint" \
-    --old-vocab "$OLD_VOCAB" \
-    --new-vocab "$UPSTREAM/host/vocab/vocab.json" \
-    --new-catalog "$UPSTREAM/host/vocab/catalog.json"
+  if [[ -f "$migrated_checkpoint" ]]; then
+    echo "Reusing existing migrated checkpoint: $migrated_checkpoint"
+  else
+    "$PYTHON" -B "$UPSTREAM/py/scripts/migrate_vocab.py" \
+      --in "$source_checkpoint" \
+      --out "$migrated_checkpoint" \
+      --old-vocab "$OLD_VOCAB" \
+      --new-vocab "$UPSTREAM/host/vocab/vocab.json" \
+      --new-catalog "$UPSTREAM/host/vocab/catalog.json"
+  fi
 done
 
 "$PYTHON" "$ROOT/scripts/verify_v0115_entity_compatibility.py" \

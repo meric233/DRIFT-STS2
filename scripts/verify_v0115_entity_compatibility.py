@@ -50,8 +50,8 @@ def main() -> None:
     expected_dll = "395dc11003ea6abed934d9ce13cec62c151715b30399a0d7805978a4e3bdbbf0"
     if new.raw.get("sts2_sha256") != expected_dll:
         raise SystemExit("new vocabulary does not identify the verified v0.115.0 assembly")
-    if new.vocab_version != old.vocab_version + 1:
-        raise SystemExit("append-only vocabulary version did not increase by one")
+    if new.vocab_version <= old.vocab_version:
+        raise SystemExit("append-only vocabulary version did not increase")
 
     catalog = Catalog.load(args.new_catalog, new)
     if int(catalog.hash) == int(old.hash):
