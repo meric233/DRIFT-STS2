@@ -53,8 +53,9 @@ teacher that observes additional hidden information?
 - The current ordered draw pile is a valid hidden fact. A future shuffled pile
   whose contents or order depend on whether the current action exhausts a card
   is not a fixed fact at the current decision.
-- Action-dependent futures are not given to the teacher as though they were
-  observations. The main experiment discards those variables initially.
+- Action-dependent futures cannot be handed to the teacher as fixed hidden
+  observations. Whether to provide action-conditioned counterfactual
+  consequences as a stronger privileged perspective is under review.
 - Counterfactual forecasts for every action would be a different planning
   experiment. If considered later, they must show expected outcomes over legal
   randomness, not reveal the realized RNG outcome. They will not be mixed into
@@ -77,12 +78,18 @@ teacher that observes additional hidden information?
   quickly each phase learns. It will then be fixed before final evaluation.
 - Direct and student deployable architectures are matched. The teacher is
   allowed a separate private encoder because it receives different inputs.
-- A shared privileged training-only critic is proposed to match Drift's
-  asymmetric actor-critic design, but remains an open decision for STS2.
+- Direct PPO and the privileged teacher receive the same training-only critic,
+  and that critic may use all privileged information. This was accepted on
+  2026-12-29. Critic privileges do not enter either deployed public actor.
 
 ### Logging
 
 - Use Weights & Biases for experiment tracking.
+- W&B entity: `meric233`; project: `drift-sts2`.
+- Log offline on compute nodes so a network interruption cannot fail a Slurm
+  job. Synchronize completed offline runs to W&B after authentication and
+  connectivity checks. Online logging may replace this after a smoke confirms
+  it is reliable.
 - Track configuration, code revisions, frozen-tokenizer manifest, resource
   allocation, decisions collected, PPO updates, losses, entropy, episode
   outcomes, checkpoint lineage, and verification results.
@@ -162,8 +169,10 @@ are engineering tests, not experiment results.
 
 ## Still open
 
-- Exact set of action-independent reward/relic/encounter fields to expose,
-  starting from an engine data-flow audit.
+- Definition of the teacher's privileged perspective: exact hidden state only,
+  or hidden state plus action-conditioned counterfactual consequences.
+- Exact set of reward/relic/encounter fields to expose, starting from an engine
+  data-flow audit.
 - Token schema for reward-related private inputs and their positional fields.
 - Whether Direct and teacher receive the same privileged training-only critic.
 - Pilot resource allocation and the eventual teacher/student budget split.
