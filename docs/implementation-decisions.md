@@ -195,6 +195,16 @@ states and record the bag, queue label, relative end distance, and relic
 identity. Source-to-bag/source-to-end mapping still needs an integration test
 using real elite, chest, and shop rewards before the feature is accepted.
 
+The first real v0.115 probe (`DRIFTPROBE1`, canonical seed `DR1FTPR0BE1`,
+Ironclad A10) confirmed the runtime layout:
+
+- player bag queues: Common, Uncommon, Rare, Shop;
+- shared bag queues: Common, Uncommon, Rare, Shop, Event, Ancient;
+- every nonempty queue exposes both front and back candidates.
+
+The probe is read-only and stops at the first decision. Its sanitized result is
+`reports/privilege-probe/ironclad-DRIFTPROBE1.json`.
+
 ### Deferred aggressive extension: route-first future oracle
 
 This is the next research extension only after the conservative teacher is
