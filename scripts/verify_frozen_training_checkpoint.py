@@ -38,18 +38,25 @@ def main() -> None:
     trained = torch.load(a.trained, map_location="cpu", weights_only=True)
     src = source["ema"]
     frozen = [name for name in trained["model"] if name.split(".", 1)[0] in TOKEN_ENCODER_ROOTS]
-    trainable = [name for name in trained["model"] if name not in frozen]
+    private = [name for name in trained["model"] if name.startswith("private_tokens.")]
+    trainable = [name for name in trained["model"] if name not in frozen and name not in private]
     unchanged_frozen = [name for name in frozen if digest(trained["model"][name]) == digest(src[name])]
     unchanged_ema = [name for name in frozen if digest(trained["ema"][name]) == digest(src[name])]
     changed_trainable = [
         name for name in trainable if digest(trained["model"][name]) != digest(src[name])
     ]
+    private_present = bool(private)
+    private_changed = bool(private) and any(
+        trained["model"][name].abs().sum().item() > 0 for name in private
+    )
     if len(unchanged_frozen) != len(frozen) or len(unchanged_ema) != len(frozen):
         raise SystemExit("a frozen tokenizer tensor changed in the PPO checkpoint")
     if not any(n.startswith("blocks.") for n in changed_trainable):
         raise SystemExit("the fresh Transformer did not change during the PPO update")
     if not any(n.startswith("act_score.") for n in changed_trainable):
         raise SystemExit("the fresh action head did not change during the PPO update")
+    if private_present and not private_changed:
+        raise SystemExit("teacher private-token parameters did not participate in training")
     drift = trained["extra"].get("drift_frozen_tokenizer")
     if not drift or drift["frozen_parameters"] != len(frozen):
         raise SystemExit("checkpoint lacks the DRIFT frozen-tokenizer manifest")
@@ -62,6 +69,8 @@ def main() -> None:
         "trainable_parameters_changed": len(changed_trainable),
         "fresh_transformer_changed": any(n.startswith("blocks.") for n in changed_trainable),
         "fresh_action_head_changed": any(n.startswith("act_score.") for n in changed_trainable),
+        "teacher_private_tokens_present": private_present,
+        "teacher_private_tokens_nonzero": private_changed,
     }, indent=2, sort_keys=True))
 
 
