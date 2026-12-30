@@ -146,9 +146,35 @@ Providing long-horizon knowledge requires one of:
 - a weaker corpus-level belief summary describing likely future rewards,
   which is not knowledge of the actual hidden future.
 
-The primary teacher design is blocked on choosing among these and accepting
-their complexity. Raw seeds and raw random integers remain rejected as direct
-model inputs.
+Raw seeds and raw random integers remain rejected as direct model inputs.
+
+### Conservative primary teacher direction
+
+The selected conservative direction avoids whole-run prediction:
+
+- include the current ordered draw pile before its next shuffle;
+- include the action-independent prepared encounter/event lists;
+- expose bounded prefixes near both ends of each currently available relic
+  queue, with relative position within that queue;
+- do not expose the reward-stream draw that chooses which rarity an elite or
+  other source requests;
+- omit long-horizon ordinary and boss card-reward prediction from the primary
+  teacher, because its realized value depends on later route and actions;
+- omit future shop card inventories for the same reason;
+- treat future shop-relic slots as an audit item: include a direct projection
+  only if replay against the real v0.115 engine proves that the relevant queue
+  positions are fixed independently of earlier choices.
+
+This provides long-horizon structural privilege over strong relic options
+without counterfactual simulation. It intentionally gives up privileged
+knowledge of future boss card rewards. Current card rewards and an opened
+shop's inventory remain public observations.
+
+The public AlphaDefect v0.115 code stores relic candidates in `_deques` keyed
+by `RelicRarity`; it contains both a player-specific bag and a shared run bag.
+The exact set of queues, availability filtering, and which elite/chest/shop
+sources consume the player versus shared bag must be verified against the
+pinned v0.115 assembly before implementation.
 
 The preferred implementation delegates all random-number interpretation and
 reward construction to the game engine. We do not reimplement the bit-level
