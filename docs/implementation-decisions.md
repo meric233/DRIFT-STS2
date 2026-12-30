@@ -104,6 +104,27 @@ structured information:
 - Exact counterfactual outcomes require simulator rollouts for every candidate
   action, with an explicit horizon and continuation policy.
 
+### What is actually pre-generated
+
+- Normal encounters, elites, bosses, Ancients, and events are prepared when the
+  run/acts are created. Later actions do not rewrite these tables; the route
+  determines which entries are reached.
+- Relic candidates are held in ordered relic-grab bags. The game state
+  serializes these bags, so their current queues are real hidden information.
+  There is not one universal sequence such as "the first two relics obtained
+  anywhere." Reward source and rolled rarity determine which queue is used and
+  how many candidates are consumed.
+- Shop inventory is generated when a merchant room is entered. Future shop
+  contents are not stored at Act-1 start, and purchases/restocks and earlier
+  random draws can change later shops.
+- Post-fight card rewards are populated when their reward screen is created.
+  Their options depend on current rules, modifiers, relic bags, and reward
+  random-stream progress rather than being selected at run start.
+- Therefore an exact list of all card rewards, relics, and shops the policy
+  will obtain in Acts 2 and 3 is not available as a static observation at
+  Act-1 start. Producing such a list requires an assumed future policy/route
+  and simulator rollouts; changing later choices can change the list.
+
 The preferred implementation delegates all random-number interpretation and
 reward construction to the game engine. We do not reimplement the bit-level
 generator or reward algorithms in Python for the model. The remaining audit is
