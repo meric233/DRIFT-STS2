@@ -59,3 +59,25 @@ def records_from_probe(path: str | Path, vocab, layout, *,
                 records.append((identity, RecordKind.ENCOUNTER,
                                 encounter_group(act_offset, category), ordinal, ordinal))
     return records
+
+
+def records_from_hdraw(frame, layout, *, seat: int = 0,
+                       limit: int = 16) -> list[tuple[int, int, int, int, int]]:
+    """Current ordered draw pile from SpireNet's training-only HDRAW trailer."""
+    if frame.hdraw is None:
+        return []
+    from spire.private_tokens import RecordKind
+    from spire.schema import CardCol, Table
+    card_offset, _ = layout.regions["card"]
+    cards = frame.table(Table.CARDS)
+    rows = []
+    for s, pos, owner_row in frame.hdraw:
+        if int(s) != seat:
+            continue
+        card_id = int(cards[int(owner_row), CardCol.CARD_ID])
+        rows.append((pos, card_offset + card_id))
+    rows.sort()
+    return [
+        (identity, RecordKind.DRAW, 1, ordinal, ordinal)
+        for ordinal, (_, identity) in enumerate(rows[:limit])
+    ]

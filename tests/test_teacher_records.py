@@ -2,10 +2,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from drift_sts2.teacher_records import records_from_probe, records_from_relic_probe
+import numpy as np
+
+from drift_sts2.teacher_records import (
+    records_from_hdraw,
+    records_from_probe,
+    records_from_relic_probe,
+)
 from spire.private_tokens import RecordKind, pack_records
 from spire.tokenize import Tokenizer
 from spire.vocab import Vocab
+from spire.schema import CardCol, Table
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,3 +41,18 @@ def test_prepared_act_prefixes_are_bounded_and_identified() -> None:
     assert len(encounter) == 48
     packed, mask = pack_records(records, 192)
     assert mask.sum() == 166 and packed.shape == (192, 5)
+
+
+def test_hdraw_uses_current_order_and_frozen_card_rows() -> None:
+    vocab = Vocab.load(ROOT / "third_party/spirenet/host/vocab/vocab.json")
+    tok = Tokenizer(vocab)
+    cards = np.zeros((4, 32), dtype=np.int32)
+    cards[:, CardCol.CARD_ID] = [0, 34, 35, 36]
+    frame = type("Frame", (), {
+        "hdraw": np.array([[0, 1, 3], [0, 0, 2], [1, 0, 1]], dtype=np.int32),
+        "table": lambda self, table: cards,
+    })()
+    records = records_from_hdraw(frame, tok.layout)
+    offset, _ = tok.layout.regions["card"]
+    assert [r[0] for r in records] == [offset + 35, offset + 36]
+    assert [r[3] for r in records] == [0, 1]
