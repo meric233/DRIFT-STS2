@@ -195,6 +195,38 @@ states and record the bag, queue label, relative end distance, and relic
 identity. Source-to-bag/source-to-end mapping still needs an integration test
 using real elite, chest, and shop rewards before the feature is accepted.
 
+### Deferred aggressive extension: route-first future oracle
+
+This is the next research extension only after the conservative teacher is
+implemented and verified. It is not part of the primary conservative teacher.
+
+Proposed policy class:
+
+- when an act map is available, the policy chooses its complete route through
+  that act up front instead of selecting one node at a time;
+- if the game does not expose future-act maps at run start, route commitment is
+  made one act at a time when that map becomes available;
+- from a complete current game state, the real engine simulates the committed
+  route under an explicitly fixed continuation policy for combat, card picks,
+  shop purchases, potion use, events, and rest-site choices;
+- the simulated trajectory's strong future rewards may then be converted into
+  privileged tokens for the teacher.
+
+Theoretical feasibility: yes. Given the same game build, complete state,
+actions, and random-generator state, the game is deterministic. The engine can
+therefore enumerate the rewards encountered by a committed route and
+continuation policy.
+
+Scope limitation: fixing the route alone does not fix every card reward.
+Later adaptive actions also consume random values and alter modifiers. The
+projection is exact only for the simulated continuation. If the deployed
+policy departs from that continuation, the forecast becomes stale and must be
+recomputed or treated as a counterfactual upper bound.
+
+This extension is best described as a planning/oracle teacher. It is more
+aggressive than the conservative hidden-state teacher and should be evaluated
+separately so improvements are not attributed to the relic-queue privilege.
+
 The preferred implementation delegates all random-number interpretation and
 reward construction to the game engine. We do not reimplement the bit-level
 generator or reward algorithms in Python for the model. The remaining audit is
