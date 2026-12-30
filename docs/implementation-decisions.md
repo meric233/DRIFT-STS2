@@ -243,6 +243,19 @@ This extension is best described as a planning/oracle teacher. It is more
 aggressive than the conservative hidden-state teacher and should be evaluated
 separately so improvements are not attributed to the relic-queue privilege.
 
+### Actor/learner integration boundary
+
+Production actor inference uses `GraphRunner` CUDA-graph staging. Each batch
+key is copied into preallocated pinned tensors before graph replay. Teacher
+private records therefore cannot be attached only in the eager path: both the
+graph staging allocation and the eager path must carry the fixed-capacity
+`private_records` and `private_mask` fields. A graph shape includes an explicit
+private-token dimension. Public actor policies never request those fields.
+
+The learner rollout representation must also distinguish public samples from
+teacher samples. Private records are training-only metadata for the teacher
+actor and must not be serialized into public game observations.
+
 The preferred implementation delegates all random-number interpretation and
 reward construction to the game engine. We do not reimplement the bit-level
 generator or reward algorithms in Python for the model. The remaining audit is
