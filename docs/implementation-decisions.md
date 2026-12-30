@@ -125,6 +125,31 @@ structured information:
   Act-1 start. Producing such a list requires an assumed future policy/route
   and simulator rollouts; changing later choices can change the list.
 
+### Long-horizon reward requirement
+
+The student clarified that near-term normal-fight and elite card-reward
+projections are not sufficient for the primary teacher. The required privilege
+is early awareness of powerful long-horizon outcomes, especially boss card
+rewards, shops, and relics obtainable through elite/chest/shop sources.
+
+Those outcomes are not stored at Act-1 start. They depend on the later route,
+actions, accumulated random-stream consumption, modifiers, and acquired
+relics. Therefore the simple current-state near-term forecast is an
+engineering subcomponent only, not the accepted primary teacher input.
+
+Providing long-horizon knowledge requires one of:
+
+- simulator rollouts from candidate actions with true hidden state and an
+  explicit continuation policy;
+- a learned privileged forecasting model trained against long-horizon
+  realized outcomes, whose prediction error must be measured; or
+- a weaker corpus-level belief summary describing likely future rewards,
+  which is not knowledge of the actual hidden future.
+
+The primary teacher design is blocked on choosing among these and accepting
+their complexity. Raw seeds and raw random integers remain rejected as direct
+model inputs.
+
 The preferred implementation delegates all random-number interpretation and
 reward construction to the game engine. We do not reimplement the bit-level
 generator or reward algorithms in Python for the model. The remaining audit is
