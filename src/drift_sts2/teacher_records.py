@@ -90,3 +90,17 @@ def records_from_hdraw(frame, layout, *, seat: int = 0,
         (identity, RecordKind.DRAW, 1, ordinal, ordinal)
         for ordinal, (_, identity) in enumerate(rows[:limit])
     ]
+
+
+def attach_private_records(batch: dict, records, max_tokens: int) -> dict:
+    """Return a batch copy carrying one sample's fixed-capacity private records."""
+    from spire.private_tokens import pack_records
+    packed, mask = pack_records(records, max_tokens)
+    result = dict(batch)
+    existing = int(result["tok_mask"].shape[0])
+    if existing != 1:
+        raise ValueError("attach_private_records expects a single-sample batch")
+    device = getattr(result["tok_mask"], "device", None)
+    result["private_records"] = packed.unsqueeze(0).to(device)
+    result["private_mask"] = mask.unsqueeze(0).to(device)
+    return result

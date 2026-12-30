@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from drift_sts2.teacher_records import (
+    attach_private_records,
     records_from_hdraw,
     records_from_probe,
     records_from_relic_probe,
@@ -56,3 +57,13 @@ def test_hdraw_uses_current_order_and_frozen_card_rows() -> None:
     offset, _ = tok.layout.regions["card"]
     assert [r[0] for r in records] == [offset + 35, offset + 36]
     assert [r[3] for r in records] == [0, 1]
+
+
+def test_attaching_records_does_not_mutate_public_batch() -> None:
+    public = {"tok_mask": np.ones((1, 3), dtype=bool)}
+    records = [(7, 2, 17, 0, 0), (8, 2, 17, 1, 1)]
+    result = attach_private_records(public, records, 12)
+    assert set(public) == {"tok_mask"}
+    assert result["private_records"].shape == (1, 12, 5)
+    assert int(result["private_mask"].sum()) == 2
+    assert "private_records" not in public
