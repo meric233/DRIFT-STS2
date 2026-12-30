@@ -38,3 +38,24 @@ def records_from_relic_probe(path: str | Path, vocab, layout, *,
                     group = relic_group(bag_id, rarity, is_back)
                     records.append((identity, RecordKind.RELIC, group, ordinal, ordinal))
     return records
+
+
+def records_from_probe(path: str | Path, vocab, layout, *,
+                       act_limits: tuple[int, int, int] = (8, 4, 4)
+                       ) -> list[tuple[int, int, int, int, int]]:
+    """Relic queues plus bounded prepared normal/elite/event prefixes."""
+    records = records_from_relic_probe(path, vocab, layout)
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    from spire.private_tokens import EncounterGroup, RecordKind, encounter_group
+    for act_offset, act in enumerate(data.get("acts", [])):
+        for category, key, limit in (
+            (EncounterGroup.NORMAL, "normal", act_limits[0]),
+            (EncounterGroup.ELITE, "elite", act_limits[1]),
+            (EncounterGroup.EVENT, "events", act_limits[2]),
+        ):
+            offset, _ = layout.regions["event" if key == "events" else "encounter"]
+            for ordinal, name in enumerate(act.get(key, [])[:limit]):
+                identity = offset + vocab.id("event" if key == "events" else "encounter", name)
+                records.append((identity, RecordKind.ENCOUNTER,
+                                encounter_group(act_offset, category), ordinal, ordinal))
+    return records
