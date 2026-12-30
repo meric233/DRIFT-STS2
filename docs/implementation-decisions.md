@@ -205,6 +205,12 @@ Ironclad A10) confirmed the runtime layout:
 The probe is read-only and stops at the first decision. Its sanitized result is
 `reports/privilege-probe/ironclad-DRIFTPROBE1.json`.
 
+The same probe now also emits the prepared normal-encounter, elite-encounter,
+and event lists for all three acts. Those tables are long; the teacher input
+must use bounded relative prefixes rather than serializing every entry.
+Boss/Ancient list fields were not resolved under the first reflected names and
+remain omitted pending an exact field audit.
+
 ### Deferred aggressive extension: route-first future oracle
 
 This is the next research extension only after the conservative teacher is
