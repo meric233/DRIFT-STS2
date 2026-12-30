@@ -12,6 +12,9 @@ dependencies = [
 dev = [
   "pytest>=8",
 ]
+tracking = [
+  "wandb>=0.22",
+]
 
 [build-system]
 requires = ["setuptools>=68"]
