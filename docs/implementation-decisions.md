@@ -176,6 +176,25 @@ The exact set of queues, availability filtering, and which elite/chest/shop
 sources consume the player versus shared bag must be verified against the
 pinned v0.115 assembly before implementation.
 
+The local macOS v0.115.0 assembly (same release commit `5b7e59a8`) was inspected
+with .NET metadata/IL tooling. Findings:
+
+- `RelicRarity` has values `None`, `Starter`, `Common`, `Uncommon`, `Rare`,
+  `Shop`, `Event`, and `Ancient`. The bag is a dictionary keyed by the rarity
+  values that actually have queues. It must not be hard-coded as exactly four.
+- `RelicGrabBag.PullFromFront` scans from index zero upward and removes the
+  first candidate accepted by its availability predicate.
+- `PullFromBack` scans from the final index downward and removes the first
+  accepted candidate.
+- `GetAvailableDeque` handles availability and fallback when a requested queue
+  has no candidate.
+- Player and shared run relic bags are distinct state.
+
+The private-token schema will enumerate the queues actually present in those
+states and record the bag, queue label, relative end distance, and relic
+identity. Source-to-bag/source-to-end mapping still needs an integration test
+using real elite, chest, and shop rewards before the feature is accepted.
+
 The preferred implementation delegates all random-number interpretation and
 reward construction to the game engine. We do not reimplement the bit-level
 generator or reward algorithms in Python for the model. The remaining audit is
