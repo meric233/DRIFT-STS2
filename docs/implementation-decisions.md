@@ -41,6 +41,11 @@ teacher that observes additional hidden information?
   trainable private encoder. Private tokens are added alongside public tokens
   in the teacher Transformer; hidden values are not routed through the frozen
   public encoder.
+- The abstraction boundary is the engine's finished semantic result, not a
+  seed or raw random integer. The engine initializes its pseudo-random
+  generators, consumes random values, and applies reward/card/relic rules.
+  Only the resulting structured fact or forecast token is sent to the private
+  encoder immediately before the Transformer.
 - Released SpireNet v2.1 weights are used because they are the newest weights
   whose complete architecture is present in the public SpireNet implementation.
   v2.2 inference weights require additional specialist control modules found in
@@ -98,6 +103,13 @@ structured information:
   later actions alter the actual draws.
 - Exact counterfactual outcomes require simulator rollouts for every candidate
   action, with an explicit horizon and continuation policy.
+
+The preferred implementation delegates all random-number interpretation and
+reward construction to the game engine. We do not reimplement the bit-level
+generator or reward algorithms in Python for the model. The remaining audit is
+to identify which semantic results are action-independent, which can be
+projected from copied current RNG state, and which require counterfactual
+simulation.
 
 ### Training comparison
 
