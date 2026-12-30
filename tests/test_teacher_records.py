@@ -11,6 +11,7 @@ from drift_sts2.teacher_records import (
     records_from_relic_probe,
 )
 from spire.private_tokens import RecordKind, pack_records
+from spire.private_tokens import PrivateTokenEncoder
 from spire.tokenize import Tokenizer
 from spire.vocab import Vocab
 from spire.schema import CardCol, Table
@@ -67,3 +68,18 @@ def test_attaching_records_does_not_mutate_public_batch() -> None:
     assert result["private_records"].shape == (1, 12, 5)
     assert int(result["private_mask"].sum()) == 2
     assert "private_records" not in public
+
+
+def test_all_real_records_fit_and_encode_at_capacity_192() -> None:
+    import torch
+    vocab = Vocab.load(ROOT / "third_party/spirenet/host/vocab/vocab.json")
+    tok = Tokenizer(vocab)
+    records = records_from_probe(
+        ROOT / "reports/privilege-probe/ironclad-DRIFTPROBE1.json", vocab, tok.layout)
+    packed, mask = pack_records(records, 192)
+    encoder = PrivateTokenEncoder(d_model=16, d_id=8, max_tokens=192)
+    table = torch.zeros(tok.layout.n_rows, 8)
+    output = encoder(packed[None], mask[None], table)
+    assert output.shape == (1, 192, 16)
+    assert torch.isfinite(output).all()
+    assert output[0, 173:].count_nonzero() == 0
