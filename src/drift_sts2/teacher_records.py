@@ -58,6 +58,15 @@ def records_from_probe(path: str | Path, vocab, layout, *,
                 identity = offset + vocab.id("event" if key == "events" else "encounter", name)
                 records.append((identity, RecordKind.ENCOUNTER,
                                 encounter_group(act_offset, category), ordinal, ordinal))
+        for category, key, limit, vocab_cat in (
+            (EncounterGroup.BOSS, "bosses", 2, "encounter"),
+            (EncounterGroup.ANCIENT, "ancients", 1, "event"),
+        ):
+            offset, _ = layout.regions[vocab_cat]
+            for ordinal, name in enumerate(act.get(key, [])[:limit]):
+                identity = offset + vocab.id(vocab_cat, name)
+                records.append((identity, RecordKind.ENCOUNTER,
+                                encounter_group(act_offset, category), ordinal, ordinal))
     return records
 
 

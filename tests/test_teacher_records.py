@@ -36,11 +36,11 @@ def test_prepared_act_prefixes_are_bounded_and_identified() -> None:
     tok = Tokenizer(vocab)
     records = records_from_probe(
         ROOT / "reports/privilege-probe/ironclad-DRIFTPROBE1.json", vocab, tok.layout)
-    assert len(records) == 118 + 3 * (8 + 4 + 4)
+    assert len(records) == 118 + 48 + 4 + 3
     encounter = [r for r in records if r[1] == RecordKind.ENCOUNTER]
-    assert len(encounter) == 48
+    assert len(encounter) == 55
     packed, mask = pack_records(records, 192)
-    assert mask.sum() == 166 and packed.shape == (192, 5)
+    assert mask.sum() == 173 and packed.shape == (192, 5)
 
 
 def test_hdraw_uses_current_order_and_frozen_card_rows() -> None:

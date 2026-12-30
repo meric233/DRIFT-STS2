@@ -205,11 +205,11 @@ Ironclad A10) confirmed the runtime layout:
 The probe is read-only and stops at the first decision. Its sanitized result is
 `reports/privilege-probe/ironclad-DRIFTPROBE1.json`.
 
-The same probe now also emits the prepared normal-encounter, elite-encounter,
-and event lists for all three acts. Those tables are long; the teacher input
-must use bounded relative prefixes rather than serializing every entry.
-Boss/Ancient list fields were not resolved under the first reflected names and
-remain omitted pending an exact field audit.
+The same probe also emits the prepared normal-encounter, elite-encounter,
+event, boss, second-boss, and Ancient entries for all three acts. Those tables
+are long; the teacher input uses bounded relative prefixes rather than
+serializing every entry. For `DRIFTPROBE1`, bounded conversion yields 118 relic
+tokens and 55 prepared encounter/event tokens.
 
 ### Deferred aggressive extension: route-first future oracle
 
