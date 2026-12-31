@@ -1,5 +1,5 @@
 {
- "run_name": "drift-smoke-ironclad-teacher-v0115-r3",
+ "run_name": "drift-critic-smoke-ironclad-v0115",
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
@@ -68,7 +68,14 @@
    "plan_slots": 1,
    "structured_obs": true,
    "public_inputs_v2": true,
-   "private_tokens": 192
+   "private_tokens": 192,
+   "critic": {
+    "d": 224,
+    "layers": 2,
+    "heads": 7,
+    "d_ff": 896,
+    "draw_k": 32
+   }
   },
   "seat_symmetry": false,
   "value_bins": 0,
@@ -184,6 +191,7 @@
   "bf16": true,
   "recompute_values": false,
   "decoupled_clip_anchor": false,
+  "critic": {},
   "advice": [],
   "taste": {
    "file": "",
@@ -223,8 +231,8 @@
    "stitch_segments": true
   },
   "seed": 0,
-  "shaping_end_scale": 0.25,
-  "shaping_fade_updates": 4000
+  "shaping_end_scale": 1.0,
+  "shaping_fade_updates": 0
  },
  "rewards": {
   "floor": 0.01,
