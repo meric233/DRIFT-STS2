@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=drift-sts2-teacher-pilot
+#SBATCH --job-name=drift-sts2-teacher-pilot10
 #SBATCH --partition=vision-pulkitag-a6000
 #SBATCH --account=vision-pulkitag-urops
 #SBATCH --qos=vision-pulkitag-urops
@@ -7,7 +7,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=00:30:00
-#SBATCH --output=reports/ppo-smoke/pilot-ironclad-%j.txt
+#SBATCH --output=reports/ppo-smoke/pilot10-ironclad-%j.txt
 
 set -uo pipefail
 ROOT="${DRIFT_REPO:-${SLURM_SUBMIT_DIR:-$(pwd)}}"
@@ -22,7 +22,7 @@ export PATH="$DOTNET_ROOT:$PATH"
 
 PYTHON="${DRIFT_PYTHON:-$ROOT/.venv/bin/python}"
 source_checkpoint="$ROOT/checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt"
-run_dir="$ROOT/runs/drift-pilot-ironclad-teacher-v0115"
+run_dir="$ROOT/runs/drift-pilot10-ironclad-teacher-v0115"
 
 echo "DRIFT-STS2 v0.115 Ironclad privileged-teacher throughput pilot"
 date --iso-8601=seconds

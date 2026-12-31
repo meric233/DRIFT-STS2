@@ -1,0 +1,226 @@
+{
+ "panel": "pilot-ironclad-a10",
+ "tag": "drift-pilot-ironclad-teacher-v0115-v12-online-sample",
+ "policy": {
+  "kind": "checkpoint",
+  "checkpoint": "/data/scratch/meric/DRIFT-STS2/runs/drift-pilot-ironclad-teacher-v0115/ckpt/latest.pt",
+  "version": 12,
+  "weights": "online",
+  "mode": "sample",
+  "temperature": 1.0,
+  "run": "drift-pilot-ironclad-teacher-v0115",
+  "periodic": true
+ },
+ "episodes": [
+  {
+   "lineup": "IRONCLAD",
+   "ascension": 10,
+   "result": "loss",
+   "floor": 2,
+   "act": 0,
+   "room": "Monster",
+   "in_combat": true,
+   "enemies": [
+    "SLUDGE_SPINNER"
+   ],
+   "decisions": 22,
+   "auto_steps": 5,
+   "seed": "U2Y9M3KM3R5N",
+   "seed_id": "3",
+   "env": 3,
+   "version_first": 12,
+   "version_last": 12,
+   "seconds": 14.962,
+   "detail": "",
+   "terminal_reason": 2,
+   "abort_reason": 0,
+   "combats_won": 0,
+   "elites_won": 0,
+   "bosses_won": 0,
+   "act1": "UNDERDOCKS",
+   "action_verbs": {},
+   "decision_kinds": {},
+   "final_hp": [
+    0
+   ],
+   "final_alive": [
+    false
+   ],
+   "seat_deaths": 1,
+   "removal": {
+    "steps": 0,
+    "curse": 0,
+    "strike": 0,
+    "defend": 0,
+    "other": 0
+   },
+   "rules": {
+    "removal_prompts": 0,
+    "removal_rule": 0,
+    "removal_other": 0,
+    "removal_cancel": 0,
+    "removal_fewer": 0
+   }
+  },
+  {
+   "lineup": "IRONCLAD",
+   "ascension": 10,
+   "result": "loss",
+   "floor": 4,
+   "act": 0,
+   "room": "Monster",
+   "in_combat": true,
+   "enemies": [
+    "SEAPUNK"
+   ],
+   "decisions": 21,
+   "auto_steps": 10,
+   "seed": "Y3EPAFZTQ1Z2",
+   "seed_id": "2",
+   "env": 2,
+   "version_first": 12,
+   "version_last": 12,
+   "seconds": 15.003,
+   "detail": "",
+   "terminal_reason": 2,
+   "abort_reason": 0,
+   "combats_won": 1,
+   "elites_won": 0,
+   "bosses_won": 0,
+   "act1": "UNDERDOCKS",
+   "action_verbs": {},
+   "decision_kinds": {},
+   "final_hp": [
+    0
+   ],
+   "final_alive": [
+    false
+   ],
+   "seat_deaths": 1,
+   "removal": {
+    "steps": 0,
+    "curse": 0,
+    "strike": 0,
+    "defend": 0,
+    "other": 0
+   },
+   "rules": {
+    "removal_prompts": 0,
+    "removal_rule": 0,
+    "removal_other": 0,
+    "removal_cancel": 0,
+    "removal_fewer": 0
+   }
+  },
+  {
+   "lineup": "IRONCLAD",
+   "ascension": 10,
+   "result": "loss",
+   "floor": 2,
+   "act": 0,
+   "room": "Monster",
+   "in_combat": true,
+   "enemies": [
+    "SHRINKER_BEETLE"
+   ],
+   "decisions": 23,
+   "auto_steps": 3,
+   "seed": "HZL63UCYPVFK",
+   "seed_id": "0",
+   "env": 0,
+   "version_first": 12,
+   "version_last": 12,
+   "seconds": 15.003,
+   "detail": "",
+   "terminal_reason": 2,
+   "abort_reason": 0,
+   "combats_won": 0,
+   "elites_won": 0,
+   "bosses_won": 0,
+   "act1": "OVERGROWTH",
+   "action_verbs": {},
+   "decision_kinds": {},
+   "final_hp": [
+    0
+   ],
+   "final_alive": [
+    false
+   ],
+   "seat_deaths": 1,
+   "removal": {
+    "steps": 0,
+    "curse": 0,
+    "strike": 0,
+    "defend": 0,
+    "other": 0
+   },
+   "rules": {
+    "removal_prompts": 0,
+    "removal_rule": 0,
+    "removal_other": 0,
+    "removal_cancel": 0,
+    "removal_fewer": 0
+   }
+  }
+ ],
+ "summary": {
+  "IRONCLAD|A10": {
+   "n": 3,
+   "wins": 0,
+   "win_rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.561497032152052,
+   "lower_one_sided": 0.0,
+   "failures": {},
+   "mean_floor": 2.6666666666666665
+  },
+  "all": {
+   "n": 3,
+   "wins": 0,
+   "win_rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.561497032152052,
+   "lower_one_sided": 0.0,
+   "failures": {},
+   "mean_floor": 2.6666666666666665
+  }
+ },
+ "started": "2026-12-31T17:48:43",
+ "seconds": 17.980724945897236,
+ "hosts": "4 evaluator hosts of the training run",
+ "expected_episodes": 8,
+ "completed_episodes": 3,
+ "partial": true,
+ "stop_reason": "shutdown",
+ "strata": {
+  "IRONCLAD|A10|OVERGROWTH": {
+   "n": 1,
+   "wins": 0,
+   "win_rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.7934506858870164,
+   "lower_one_sided": 0.0,
+   "failures": {},
+   "mean_floor": 2.0
+  },
+  "IRONCLAD|A10|UNDERDOCKS": {
+   "n": 2,
+   "wins": 0,
+   "win_rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.6576197728563925,
+   "lower_one_sided": 0.0,
+   "failures": {},
+   "mean_floor": 3.0
+  },
+  "IRONCLAD|A10|stratified": {
+   "n": 3,
+   "win_rate": 0.0,
+   "act1_share": {
+    "OVERGROWTH": 0.3333333333333333,
+    "UNDERDOCKS": 0.6666666666666666
+   }
+  }
+ },
+ "decisions": 114
+}

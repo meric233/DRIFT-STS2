@@ -424,6 +424,13 @@ are engineering tests, not experiment results.
   one update on 259 samples, all 115 public tokenizer tensors unchanged, and
   all 31 critic-only/private tensors trained. This exercises the real public
   actor plus privileged critic path.
+- First throughput pilot job `3843913` passed: 20 updates, 5,377 learned
+  samples, 5,708 training decisions, and 138 completed games in 126 seconds
+  on one A6000 with eight training environments. The update cap stopped it
+  early. A partial stochastic privileged evaluation at version 12 completed
+  three games through 114 decisions in 18.9 seconds; the untrained teacher
+  had zero wins and mean floor 2.67. Result files are preserved under
+  `reports/ppo-smoke/pilot-*`.
 
 ## Conservative teacher status and limits
 
