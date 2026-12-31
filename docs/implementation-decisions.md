@@ -431,6 +431,20 @@ are engineering tests, not experiment results.
   three games through 114 decisions in 18.9 seconds; the untrained teacher
   had zero wins and mean floor 2.67. Result files are preserved under
   `reports/ppo-smoke/pilot-*`.
+- Sustained throughput pilot job `3843956` passed the full ten-minute run:
+  133 PPO updates, 35,780 learned samples, 36,096 training decisions, and
+  853 completed training games in 606 seconds on one A6000 with eight
+  training environments. This is 59.0 learned samples/s, 59.6 training
+  decisions/s, 0.220 updates/s, and about 5,067 games/h. There were zero
+  actor restarts, timeouts, errors, or bad frames. The checkpoint retained
+  all 115 frozen tensors; all 31 new critic/private tensors were nonzero.
+- Periodic stochastic privileged evaluation completed three eight-game
+  rounds against versions 11, 45, and 87. Mean floors were 4.625, 4.25,
+  and 4.625 respectively; wins were zero in all rounds. These are pipeline
+  and variance observations from a short untrained run, not evidence of
+  learning or regression. Evaluation took 39-42 seconds per eight-game round.
+  The fourth round was interrupted by the intentional end-of-training stop.
+- Sustained pilot W&B offline run ID: `mj7yvs0q`.
 
 ## Conservative teacher status and limits
 
@@ -454,12 +468,15 @@ oracle remains deferred.
 
 ## Next work
 
+- Choose and freeze the full teacher training budget from the measured
+  single-A6000 throughput before launching the long teacher run.
+- Train the Ironclad and Silent privileged teachers for that budget, retaining
+  periodic stochastic evaluations and selecting checkpoints by a rule fixed
+  before looking at the final comparison.
 - Implement DAgger collection and student training against the frozen
   privileged teacher.
-- Add the shared training-only public critic used by Direct and teacher if the
-  pilot configuration enables the critic.
 - Authenticate and sync the offline W&B runs when credentials are available.
-- Measure phase throughput, choose and freeze the full-pipeline teacher/student
-  split, then run Direct versus DAgger under matched total budgets.
+- Freeze the full-pipeline teacher/student split, then run Direct versus DAgger
+  under matched total budgets.
 - Select final seeds, checkpoint selection rules, the evaluation-only card
   perturbation family, and statistical analysis.

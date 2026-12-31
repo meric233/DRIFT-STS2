@@ -13,5 +13,8 @@ Teacher-path reports:
 - `direct-critic-3843880.txt`: public actor with critic-only private encoder.
 - `pilot-ironclad-3843913.txt`: first critic-enabled throughput pilot.
 - `pilot-eval-3843913-v12.json`: first periodic stochastic privileged eval.
+- `pilot10-ironclad-3843956.txt`: sustained ten-minute throughput pilot.
+- `pilot10-eval-v11.json`, `pilot10-eval-v45.json`,
+  `pilot10-eval-v87.json`: complete stochastic privileged evaluation rounds.
 
 Matching offline W&B runs are recorded in `docs/implementation-decisions.md`.
