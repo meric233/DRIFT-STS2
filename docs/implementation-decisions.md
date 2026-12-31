@@ -363,6 +363,24 @@ are engineering tests, not experiment results.
   `removal-ratings.json` named the old vocabulary hash. All card references
   were validated and only the version metadata was updated.
 - Job `3810123` then passed. Failed and successful reports are retained.
+- Teacher PPO job `3829736` timed out without a checkpoint. Every reset was
+  rejected with error code 3: the Python teacher requested training flag
+  `HIDDEN`, but the host was launched without `--training-hidden`. The public
+  host source also did not implement that flag or its draw-order trailer.
+  Commit `meric233/spirenet@9a94650` adds the training-only trailer and an
+  explicit command-line gate; ordinary hosts still reject flag `HIDDEN`.
+- Real-host boundary smoke passed on 2026-12-31: the ordinary host refused the
+  flag, while the teacher host emitted 37 parseable frames (25 with an
+  ordered draw pile) satisfying every draw-order invariant. The machine
+  report is `reports/training-hidden-smoke/result.json`.
+- Teacher PPO job `3842726` got past host reset and collected one real
+  episode, then the accelerated actor-inference wrapper rejected the new
+  `private` argument. Fixed in `meric233/spirenet@39e61c7`.
+- The audit also found that PPO's learner did not receive the per-decision
+  private records. Fixed in `meric233/spirenet@a6f7d5c`: records now travel
+  in each rollout segment, through the shared-memory segment codec, and into
+  the learner's exact forward pass. `3842726` was canceled after the traceback
+  and is retained as failure evidence.
 
 ## Still open
 
