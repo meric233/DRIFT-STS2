@@ -381,6 +381,16 @@ are engineering tests, not experiment results.
   in each rollout segment, through the shared-memory segment codec, and into
   the learner's exact forward pass. `3842726` was canceled after the traceback
   and is retained as failure evidence.
+- Job `3842761` passed the complete Ironclad teacher PPO smoke: 509
+  decisions, 25 completed games, one update on 273 samples, exit code 0,
+  and a 275 MB checkpoint. All 115 frozen tokenizer tensors are bit-identical
+  in model and EMA weights; the fresh Transformer, action head, and all
+  private-token encoder parameters changed. Its offline W&B run ID is
+  `wxovj2dl` (entity `meric233`, project `drift-sts2`).
+- A real Silent privilege probe with the same requested seed produced 173
+  private records (relics plus prepared encounters), fitting the 192-token
+  capacity exactly like Ironclad's probe. Report:
+  `reports/privilege-probe/silent-DRIFTPROBE1.json`.
 
 ## Still open
 

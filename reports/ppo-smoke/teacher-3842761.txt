@@ -1,0 +1,22 @@
+cpu-bind=MASK - improbablex008, task  0  0 [4148838]: mask 0x1b000000000000001b set
+DRIFT-STS2 v0.115 Ironclad teacher PPO smoke
+2026-12-31T16:43:20-05:00
+job_id=3842761
+hostname=improbablex008.csail.mit.edu
+repository=/data/scratch/meric/DRIFT-STS2
+git_commit=dc73e108bf564da2a8e6db0c4b054f1531848de1
+trainer_exit_code=0
+{
+  "fresh_action_head_changed": true,
+  "fresh_transformer_changed": true,
+  "frozen_ema_bit_identical": 115,
+  "frozen_model_bit_identical": 115,
+  "frozen_parameters": 115,
+  "source": "/data/scratch/meric/DRIFT-STS2/checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt",
+  "teacher_private_tokens_nonzero": true,
+  "teacher_private_tokens_present": true,
+  "trainable_parameters_changed": 105,
+  "trained_checkpoint": "/data/scratch/meric/DRIFT-STS2/runs/drift-smoke-ironclad-teacher-v0115-r3/ckpt/latest.pt"
+}
+verification_exit_code=0
+TEACHER_PPO_SMOKE_STATUS=PASS
