@@ -391,17 +391,40 @@ are engineering tests, not experiment results.
   private records (relics plus prepared encounters), fitting the 192-token
   capacity exactly like Ironclad's probe. Report:
   `reports/privilege-probe/silent-DRIFTPROBE1.json`.
+- Job `3842867` passed the complete Silent teacher PPO smoke: 336 decisions,
+  16 completed games, one update on 260 samples, exit code 0, and a 280 MB
+  checkpoint. All 66 frozen tokenizer tensors are bit-identical in model and
+  EMA weights; the fresh Transformer, action head, and all private-token
+  encoder parameters changed. Its offline W&B run ID is `judettza`.
 
-## Still open
+## Conservative teacher status and limits
 
-- Definition of the teacher's privileged perspective: exact hidden state only,
-  or hidden state plus action-conditioned counterfactual consequences.
-- Exact set of reward/relic/encounter fields to expose, starting from an engine
-  data-flow audit.
-- Token schema for reward-related private inputs and their positional fields.
-- Whether Direct and teacher receive the same privileged training-only critic.
-- Pilot resource allocation and the eventual teacher/student budget split.
-- W&B entity, project, and online/offline authentication workflow.
-- DAgger implementation and its data/update scheduling.
-- Final experiment seeds, checkpoint selection, OOD perturbation family, and
-  statistical analysis.
+The conservative teacher path is implemented and verified on real v0.115
+games for both Ironclad and Silent. The public actor sees only public frames.
+The teacher receives those same frames plus private records at reset and a
+training-only ordered-draw trailer refreshed at every combat frame. The
+private records contain the initial player/shared relic-queue front and back
+windows and the prepared encounter/event lists for all three acts.
+
+The relic and encounter packs are an initial-run snapshot, not a live dump of
+the shrinking relic deques. This still represents the predetermined future
+schedule, while the public relic bar exposes what has been acquired. If the
+final experiment needs the literal remaining queue after every acquisition,
+that requires a further live private-record trailer and is not claimed here.
+
+The all-six-character release is out of scope for the first experiment.
+Future fight card rewards, boss rewards, shop cards, potion-generated cards,
+and transformations remain deliberately omitted. The route-first future
+oracle remains deferred.
+
+## Next work
+
+- Implement DAgger collection and student training against the frozen
+  privileged teacher.
+- Add the shared training-only public critic used by Direct and teacher if the
+  pilot configuration enables the critic.
+- Authenticate and sync the offline W&B runs when credentials are available.
+- Measure phase throughput, choose and freeze the full-pipeline teacher/student
+  split, then run Direct versus DAgger under matched total budgets.
+- Select final seeds, checkpoint selection rules, the evaluation-only card
+  perturbation family, and statistical analysis.
