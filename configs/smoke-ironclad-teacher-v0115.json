@@ -355,7 +355,7 @@
   "pipeline_prepare": false,
   "replica_device": "",
   "acting_weights": "online",
-  "confident_keep": 0.2,
+  "confident_keep": 1.0,
   "confident_tau": 0.9,
   "confident_exempt_kinds": [
    1,
