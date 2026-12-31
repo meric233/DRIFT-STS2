@@ -82,6 +82,20 @@
     "bf16": true,
     "recompute_values": false,
     "decoupled_clip_anchor": false,
+    "kickstart": {
+      "teacher": "",
+      "pi_coef": 1.0,
+      "v_coef": 0.5,
+      "updates": 4000,
+      "phase": 1,
+      "fade_updates": 1200,
+      "smooth": [[6, 0.05]]
+    },
+    "rules": {
+      "coef_removal": 0.0,
+      "fade_updates": 1000,
+      "floor_removal": 0.0
+    },
     "combat_temperature": 1.0,
     "gae": {
       "gamma": 1.0,
@@ -149,10 +163,13 @@
     "ring_capacity_samples": 4096,
     "max_staleness": 4,
     "checkpoint_interval_s": 60.0,
+    "micro_tokens": null,
+    "blocking_sync": false,
     "fast": false,
     "cuda_graphs": false,
     "compile": false,
     "backpressure": "throttle",
+    "backlog_high_iterations": 1.25,
     "heartbeat_s": 300.0,
     "acting_weights": "online",
     "confident_keep": 0.2,
