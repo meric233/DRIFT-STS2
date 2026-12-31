@@ -1,0 +1,26 @@
+cpu-bind=MASK - improbablex008, task  0  0 [4148473]: mask 0x1b000000000000001b set
+DRIFT-STS2 v0.115 Ironclad teacher PPO smoke
+2026-12-31T16:39:38-05:00
+job_id=3842726
+hostname=improbablex008.csail.mit.edu
+repository=/data/scratch/meric/DRIFT-STS2
+git_commit=8e5c770facda64f74276f648ae8749b32d9361c0
+Process actor0:
+Traceback (most recent call last):
+  File "/data/pulkitag/users/jmarangola/meric/uv-python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/data/pulkitag/users/jmarangola/meric/uv-python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/train.py", line 1200, in _process_entry
+    fn(*args)
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/train.py", line 1420, in actor_main
+    actor.run(should_stop)
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/actor.py", line 1680, in run
+    self._launch()
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/actor.py", line 1943, in _launch
+    self._launch_rows(ready, None, _PLAIN)
+  File "/data/scratch/meric/DRIFT-STS2/third_party/spirenet/py/spire/actor.py", line 2071, in _launch_rows
+    h = launch_enc(enc, lo, hi, n_act[lo:hi], **kw) if launch_enc is not None else \
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: TorchPolicy.launch_encoded() got an unexpected keyword argument 'private'
+[2026-12-31T16:42:54.046] error: *** JOB 3842726 ON improbablex008 CANCELLED AT 2026-12-31T16:42:54 DUE to SIGNAL Terminated ***
