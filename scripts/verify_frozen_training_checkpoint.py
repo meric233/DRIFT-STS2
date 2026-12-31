@@ -44,7 +44,12 @@ def main() -> None:
     unchanged_frozen = [name for name in frozen if digest(trained["model"][name]) == digest(src[name])]
     unchanged_ema = [name for name in frozen if digest(trained["ema"][name]) == digest(src[name])]
     changed_trainable = [
-        name for name in trainable if digest(trained["model"][name]) != digest(src[name])
+        name for name in trainable
+        if name in src and digest(trained["model"][name]) != digest(src[name])
+    ]
+    new_trainable = [name for name in trainable if name not in src]
+    new_trainable_nonzero = [
+        name for name in new_trainable if trained["model"][name].abs().sum().item() > 0
     ]
     private_present = bool(private)
     private_changed = bool(private) and any(
@@ -56,6 +61,8 @@ def main() -> None:
         raise SystemExit("the fresh Transformer did not change during the PPO update")
     if not any(n.startswith("act_score.") for n in changed_trainable):
         raise SystemExit("the fresh action head did not change during the PPO update")
+    if new_trainable and not new_trainable_nonzero:
+        raise SystemExit("newly added training-only modules did not participate in training")
     if private_present and not private_changed:
         raise SystemExit("teacher private-token parameters did not participate in training")
     drift = trained["extra"].get("drift_frozen_tokenizer")
@@ -68,6 +75,8 @@ def main() -> None:
         "frozen_model_bit_identical": len(unchanged_frozen),
         "frozen_ema_bit_identical": len(unchanged_ema),
         "trainable_parameters_changed": len(changed_trainable),
+        "new_trainable_parameters": len(new_trainable),
+        "new_trainable_parameters_nonzero": len(new_trainable_nonzero),
         "fresh_transformer_changed": any(n.startswith("blocks.") for n in changed_trainable),
         "fresh_action_head_changed": any(n.startswith("act_score.") for n in changed_trainable),
         "teacher_private_tokens_present": private_present,
