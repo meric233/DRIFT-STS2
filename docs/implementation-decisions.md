@@ -448,16 +448,16 @@ are engineering tests, not experiment results.
 
 ### Long teacher training
 
-- Ironclad privileged teacher: Slurm job `3844275`, launched 2026-12-31 from
-  commit `e86717d`. Budget: 14,400 seconds (4 hours) with a 4.5-hour Slurm
-  ceiling, one A6000, eight training environments. Run directory:
-  `runs/drift-teacher-ironclad-v0115-4h`. The opening minutes were verified
-  healthy (13 updates, 3,525 samples, 98 games, zero errors; checkpoint
-  written).
-- Silent privileged teacher: Slurm job `3844358`, submitted with
-  `afterok:3844275` so it starts only after Ironclad completes successfully.
-  Same four-hour/one-A6000 budget and stochastic evaluation policy. Run
-  directory: `runs/drift-teacher-silent-v0115-4h`.
+- The user revised the teacher budget from four hours to two hours per
+  character before either long run completed. Four-hour jobs `3844275` and
+  dependent `3844358` were canceled after three minutes; their run directories
+  are preserved as partial evidence and are not training results.
+- Ironclad privileged teacher: two-hour budget (7,200 seconds) with a 2.5-hour
+  Slurm ceiling, one A6000, eight training environments. Run directory:
+  `runs/drift-teacher-ironclad-v0115-2h`.
+- Silent privileged teacher uses the same two-hour budget and starts only
+  after Ironclad exits successfully (`afterok` dependency). Run directory:
+  `runs/drift-teacher-silent-v0115-2h`.
 - Both jobs retain checkpoints every 30 seconds, evaluate on their fixed
   eight-seed A10 stochastic panel every two minutes, verify the final frozen
   tokenizer, and write an offline W&B run at exit.

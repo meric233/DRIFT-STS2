@@ -10,8 +10,8 @@ from spire.train import TrainConfig, build, check_critic
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "configs/teacher-ironclad-4h-v0115.json"
-SILENT_CONFIG = ROOT / "configs/teacher-silent-4h-v0115.json"
+CONFIG = ROOT / "configs/teacher-ironclad-2h-v0115.json"
+SILENT_CONFIG = ROOT / "configs/teacher-silent-2h-v0115.json"
 
 
 def test_private_teacher_requires_an_explicit_training_hidden_host(monkeypatch) -> None:
@@ -36,5 +36,5 @@ def test_silent_private_teacher_config_is_valid(monkeypatch) -> None:
     monkeypatch.chdir(ROOT / "third_party/spirenet/py")
     cfg = build(TrainConfig, json.loads(SILENT_CONFIG.read_text()))
     check_critic(cfg)
-    assert cfg.run_name == "drift-teacher-silent-v0115-4h"
+    assert cfg.run_name == "drift-teacher-silent-v0115-2h"
     assert cfg.model.config().private_tokens == 192

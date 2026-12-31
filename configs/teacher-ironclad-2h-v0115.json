@@ -1,9 +1,9 @@
 {
- "run_name": "drift-teacher-ironclad-v0115-4h",
+ "run_name": "drift-teacher-ironclad-v0115-2h",
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
- "duration_s": 14400.0,
+ "duration_s": 7200.0,
  "max_updates": 100000,
  "vocab": "host",
  "catalog": "host",
