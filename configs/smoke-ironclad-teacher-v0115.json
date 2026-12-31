@@ -1,5 +1,5 @@
 {
- "run_name": "drift-smoke-ironclad-teacher-v0115",
+ "run_name": "drift-smoke-ironclad-teacher-v0115-r2",
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
@@ -292,7 +292,7 @@
  "hosts": {
   "command": [],
   "real": true,
-  "real_config": "configs/hosts/linux.toml",
+  "real_config": "configs/hosts/linux_teacher.toml",
   "extra_args": [],
   "fake": {
    "win_prob": 0.5,
@@ -384,7 +384,7 @@
  "sampling_file": "sampling.json",
  "sampling_poll_s": 30.0,
  "dashboard_interval_s": 300.0,
- "run_start": 6,
+ "run_start": 0,
  "resume_from": "",
  "migrate_public_history": false,
  "migrate_seat_symmetry": false,
