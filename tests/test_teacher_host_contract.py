@@ -10,7 +10,7 @@ from spire.train import TrainConfig, build, check_critic
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "configs/smoke-ironclad-teacher-v0115.json"
+CONFIG = ROOT / "configs/teacher-ironclad-4h-v0115.json"
 SILENT_CONFIG = ROOT / "configs/smoke-silent-teacher-v0115.json"
 
 

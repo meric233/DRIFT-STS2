@@ -37,7 +37,7 @@ def launch(spec_path: Path, name: str, log_path: Path, *, training_hidden: bool)
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", type=Path, default=ROOT / "configs/smoke-ironclad-teacher-v0115.json")
+    ap.add_argument("--config", type=Path, default=ROOT / "configs/teacher-ironclad-4h-v0115.json")
     ap.add_argument("--vocab", type=Path, default=ROOT / "third_party/spirenet/host/out/bin/SpireHost/release/vocab/vocab.json")
     ap.add_argument("--catalog", type=Path, default=ROOT / "third_party/spirenet/host/out/bin/SpireHost/release/vocab/catalog.json")
     ap.add_argument("--log-dir", type=Path, required=True)
