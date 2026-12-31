@@ -62,3 +62,21 @@ def test_critic_only_private_encoder_receives_critic_gradient_only() -> None:
     assert all(p.grad is None for p in net.blocks.parameters())
     assert all(p.grad is None for name, p in net.named_parameters()
                if name.startswith(("ids.", "static.", "in_proj.")))
+
+
+def test_teacher_actor_private_tokens_extend_the_critic_mask() -> None:
+    torch.manual_seed(6)
+    vocab = Vocab(make_synthetic_vocab())
+    catalog = Catalog(make_synthetic_catalog(vocab, seed=1), vocab)
+    frames = FrameGen(vocab, catalog.hash)
+    frame = parse_frame(random_frame(frames, np.random.default_rng(7), Kind.REST,
+                                     n_seats=1, hashes=False))
+    tok = Tokenizer(vocab)
+    batch = tok.collate([tok.encode(frame)])
+    batch["private_records"] = torch.tensor([[[1, 3, 2, 0, 0], [0, 0, 0, 0, 0]]], dtype=torch.long)
+    batch["private_mask"] = torch.tensor([[True, False]])
+    cfg = ModelConfig(d_model=32, n_layers=1, n_heads=4, d_ff=64, d_id=16, d_cond=16, d_static=32,
+                      critic=CriticConfig(), private_tokens=2)
+    net = SpireNet(tok.layout, cfg, catalog).eval()
+    out = net.forward_critic(batch, torch.from_numpy(empty_crit(1, net.critic.cfg.draw_k)))
+    assert out["vc"].shape == (1, 3) and torch.isfinite(out["vc"]).all()
