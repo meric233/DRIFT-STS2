@@ -1,10 +1,10 @@
 {
-  "run_name": "drift-smoke-silent-teacher-v0115",
+  "run_name": "drift-teacher-silent-v0115-4h",
   "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
   "topology": "processes",
   "seed": 20261492,
-  "duration_s": 300.0,
-  "max_updates": 1,
+  "duration_s": 14400.0,
+  "max_updates": 100000,
   "vocab": "host",
   "catalog": "host",
   "tokenizer": {
@@ -47,7 +47,8 @@
       "relic_mech": true,
       "class_mech": true,
       "tactical_mech": true,
-      "private_tokens": 192
+      "private_tokens": 192,
+      "critic": {"d": 224, "layers": 2, "heads": 7, "d_ff": 896, "draw_k": 32}
     }
   },
   "ppo": {
@@ -82,6 +83,7 @@
     "bf16": true,
     "recompute_values": false,
     "decoupled_clip_anchor": false,
+    "critic": {},
     "kickstart": {
       "teacher": "",
       "pi_coef": 1.0,
@@ -105,8 +107,8 @@
       "lam_micro": 0.99,
       "stitch_segments": true
     },
-    "shaping_end_scale": 0.25,
-    "shaping_fade_updates": 4000
+    "shaping_end_scale": 1.0,
+    "shaping_fade_updates": 0
   },
   "rewards": {
     "floor": 0.01,
@@ -142,13 +144,13 @@
     "report_interval": 5.0,
     "weight_poll_interval": 0.2,
     "reset_flags": 795,
-    "max_episode_decisions": 20,
+    "max_episode_decisions": 0,
     "compile": false
   },
   "hosts": {
     "real": true,
     "real_config": "configs/hosts/linux_teacher.toml",
-    "envs_per_actor": 1,
+    "envs_per_actor": 8,
     "start_timeout": 180.0,
     "reset_timeout": 60.0,
     "step_timeout": 60.0,
@@ -162,7 +164,7 @@
     "iteration_samples": 256,
     "ring_capacity_samples": 4096,
     "max_staleness": 4,
-    "checkpoint_interval_s": 60.0,
+    "checkpoint_interval_s": 30.0,
     "micro_tokens": null,
     "blocking_sync": false,
     "fast": false,
@@ -172,7 +174,7 @@
     "backlog_high_iterations": 1.25,
     "heartbeat_s": 300.0,
     "acting_weights": "online",
-    "confident_keep": 0.2,
+    "confident_keep": 1.0,
     "confident_tau": 0.9,
     "confident_exempt_kinds": [1, 5, 6, 7, 8]
   },
@@ -182,6 +184,20 @@
   "outcome_window": 2000,
   "heartbeat_timeout_s": 1800.0,
   "max_actor_restarts": 20,
+  "eval": {
+    "enabled": true,
+    "panel": "pilot-silent-a10",
+    "panel_seeds": 128,
+    "interval_s": 120.0,
+    "first_after_s": 90.0,
+    "envs": 4,
+    "max_fraction": 0.1,
+    "weights": "online",
+    "temperature": 1.0,
+    "device": "cpu",
+    "max_episode_decisions": 0,
+    "round_budget_s": 90.0
+  },
   "run_start": 0,
   "drift_tokenizer_checkpoint": "/data/scratch/meric/DRIFT-STS2/checkpoints/v0115/SILENT-S35v3-v133333-ema.pt",
   "drift_private_pack": "/data/scratch/meric/DRIFT-STS2/artifacts/teacher-pack-silent.npz"
