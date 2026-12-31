@@ -1,5 +1,5 @@
 {
- "run_name": "drift-smoke-ironclad-ppo-v0115-r2",
+ "run_name": "drift-direct-critic-smoke-ironclad-v0115",
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
@@ -67,7 +67,15 @@
    "tactical_mech": true,
    "plan_slots": 1,
    "structured_obs": true,
-   "public_inputs_v2": true
+   "public_inputs_v2": true,
+   "critic_private_tokens": 192,
+   "critic": {
+    "d": 224,
+    "layers": 2,
+    "heads": 7,
+    "d_ff": 896,
+    "draw_k": 32
+   }
   },
   "seat_symmetry": false,
   "value_bins": 0,
@@ -183,6 +191,7 @@
   "bf16": true,
   "recompute_values": false,
   "decoupled_clip_anchor": false,
+  "critic": {},
   "advice": [],
   "taste": {
    "file": "",
@@ -222,8 +231,8 @@
    "stitch_segments": true
   },
   "seed": 0,
-  "shaping_end_scale": 0.25,
-  "shaping_fade_updates": 4000
+  "shaping_end_scale": 1.0,
+  "shaping_fade_updates": 0
  },
  "rewards": {
   "floor": 0.01,
@@ -291,7 +300,7 @@
  "hosts": {
   "command": [],
   "real": true,
-  "real_config": "configs/hosts/linux.toml",
+  "real_config": "configs/hosts/linux_teacher.toml",
   "extra_args": [],
   "fake": {
    "win_prob": 0.5,
@@ -383,7 +392,7 @@
  "sampling_file": "sampling.json",
  "sampling_poll_s": 30.0,
  "dashboard_interval_s": 300.0,
- "run_start": 6,
+ "run_start": 0,
  "resume_from": "",
  "migrate_public_history": false,
  "migrate_seat_symmetry": false,
@@ -394,5 +403,6 @@
  "migrate_rules": false,
  "rules_free": false,
  "reset_seat_symmetry_optimizer": false,
- "drift_tokenizer_checkpoint": "/data/scratch/meric/DRIFT-STS2/checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt"
+ "drift_tokenizer_checkpoint": "/data/scratch/meric/DRIFT-STS2/checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt",
+ "drift_private_pack": "/data/scratch/meric/DRIFT-STS2/artifacts/teacher-pack-ironclad.npz"
 }
