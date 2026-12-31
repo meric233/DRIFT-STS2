@@ -1,0 +1,18 @@
+{
+  "catalog_hash": -1021931934,
+  "first_hidden_rows": [
+    [0, 0, 8],
+    [0, 1, 8],
+    [0, 2, 6],
+    [0, 3, 7],
+    [0, 4, 5],
+    [0, 5, 8]
+  ],
+  "flags": 16155,
+  "frames_checked": 37,
+  "frames_with_hidden_draw": 25,
+  "max_hidden_rows": 8,
+  "ordinary_host_refused_hidden": true,
+  "status": "PASS",
+  "vocab_hash": -1841840763
+}
