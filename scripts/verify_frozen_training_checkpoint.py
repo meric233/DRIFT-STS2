@@ -38,7 +38,8 @@ def main() -> None:
     trained = torch.load(a.trained, map_location="cpu", weights_only=True)
     src = source["ema"]
     frozen = [name for name in trained["model"] if name.split(".", 1)[0] in TOKEN_ENCODER_ROOTS]
-    private = [name for name in trained["model"] if name.startswith("private_tokens.")]
+    private = [name for name in trained["model"]
+               if name.startswith(("private_tokens.", "critic_private_tokens."))]
     trainable = [name for name in trained["model"] if name not in frozen and name not in private]
     unchanged_frozen = [name for name in frozen if digest(trained["model"][name]) == digest(src[name])]
     unchanged_ema = [name for name in frozen if digest(trained["ema"][name]) == digest(src[name])]
