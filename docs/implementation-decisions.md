@@ -452,11 +452,12 @@ are engineering tests, not experiment results.
   character before either long run completed. Four-hour jobs `3844275` and
   dependent `3844358` were canceled after three minutes; their run directories
   are preserved as partial evidence and are not training results.
-- Ironclad privileged teacher: two-hour budget (7,200 seconds) with a 2.5-hour
-  Slurm ceiling, one A6000, eight training environments. Run directory:
+- Ironclad privileged teacher: Slurm job `3844382`, two-hour budget (7,200
+  seconds) with a 2.5-hour Slurm ceiling, one A6000, eight training
+  environments. Run directory:
   `runs/drift-teacher-ironclad-v0115-2h`.
-- Silent privileged teacher uses the same two-hour budget and starts only
-  after Ironclad exits successfully (`afterok` dependency). Run directory:
+- Silent privileged teacher: Slurm job `3844383`, same two-hour budget,
+  submitted with `afterok:3844382`. Run directory:
   `runs/drift-teacher-silent-v0115-2h`.
 - Both jobs retain checkpoints every 30 seconds, evaluate on their fixed
   eight-seed A10 stochastic panel every two minutes, verify the final frozen
