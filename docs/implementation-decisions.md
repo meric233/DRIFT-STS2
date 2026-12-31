@@ -446,6 +446,22 @@ are engineering tests, not experiment results.
   The fourth round was interrupted by the intentional end-of-training stop.
 - Sustained pilot W&B offline run ID: `mj7yvs0q`.
 
+### Long teacher training
+
+- Ironclad privileged teacher: Slurm job `3844275`, launched 2026-12-31 from
+  commit `e86717d`. Budget: 14,400 seconds (4 hours) with a 4.5-hour Slurm
+  ceiling, one A6000, eight training environments. Run directory:
+  `runs/drift-teacher-ironclad-v0115-4h`. The opening minutes were verified
+  healthy (13 updates, 3,525 samples, 98 games, zero errors; checkpoint
+  written).
+- Silent privileged teacher: Slurm job `3844358`, submitted with
+  `afterok:3844275` so it starts only after Ironclad completes successfully.
+  Same four-hour/one-A6000 budget and stochastic evaluation policy. Run
+  directory: `runs/drift-teacher-silent-v0115-4h`.
+- Both jobs retain checkpoints every 30 seconds, evaluate on their fixed
+  eight-seed A10 stochastic panel every two minutes, verify the final frozen
+  tokenizer, and write an offline W&B run at exit.
+
 ## Conservative teacher status and limits
 
 The conservative teacher path is implemented and verified on real v0.115
