@@ -1,0 +1,14 @@
+{
+  "fresh_action_head_changed": true,
+  "fresh_transformer_changed": true,
+  "frozen_ema_bit_identical": 115,
+  "frozen_model_bit_identical": 115,
+  "frozen_parameters": 115,
+  "new_trainable_parameters": 31,
+  "new_trainable_parameters_nonzero": 31,
+  "source": "checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt",
+  "teacher_private_tokens_nonzero": true,
+  "teacher_private_tokens_present": true,
+  "trainable_parameters_changed": 105,
+  "trained_checkpoint": "runs/drift-critic-smoke-ironclad-v0115-r3/ckpt/latest.pt"
+}

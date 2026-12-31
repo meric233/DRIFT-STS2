@@ -1,0 +1,20 @@
+cpu-bind=MASK - improbablex005, task  0  0 [154652]: mask 0x330000000000000033 set
+DRIFT-STS2 v0.115 Ironclad teacher PPO smoke
+2026-12-31T17:42:39-05:00
+job_id=3843778
+hostname=improbablex005.csail.mit.edu
+repository=/data/scratch/meric/DRIFT-STS2
+git_commit=9da2847eff5b78e982dd7f36126544a9c3d11b39
+trainer_exit_code=0
+Traceback (most recent call last):
+  File "/data/scratch/meric/DRIFT-STS2/scripts/verify_frozen_training_checkpoint.py", line 79, in <module>
+    main()
+  File "/data/scratch/meric/DRIFT-STS2/scripts/verify_frozen_training_checkpoint.py", line 46, in main
+    changed_trainable = [
+                        ^
+  File "/data/scratch/meric/DRIFT-STS2/scripts/verify_frozen_training_checkpoint.py", line 47, in <listcomp>
+    name for name in trainable if digest(trained["model"][name]) != digest(src[name])
+                                                                           ~~~^^^^^^
+KeyError: 'critic.crit_in.weight'
+verification_exit_code=1
+TEACHER_PPO_SMOKE_STATUS=FAIL

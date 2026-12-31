@@ -8,5 +8,8 @@ Teacher-path reports:
 - `teacher-3842726.txt`: failed accelerated actor-inference path; preserved.
 - `teacher-3842761.txt`: passing Ironclad teacher PPO, job 3842761.
 - `silent-teacher-3842867.txt`: passing Silent teacher PPO, job 3842867.
+- `teacher-3843778.txt`, `critic-verify-3843778.json`: teacher PPO and
+  privileged-critic checkpoint verification.
+- `direct-critic-3843880.txt`: public actor with critic-only private encoder.
 
 Matching offline W&B runs are recorded in `docs/implementation-decisions.md`.

@@ -293,6 +293,25 @@ simulation.
 - Credentials never enter Git. Online versus offline synchronization and the
   W&B entity/project must be selected before integration is enabled.
 
+### Privileged critic and evaluation decisions
+
+- Use the same training-only critic architecture for Direct, teacher, and
+  student PPO. The critic may consume all private information available to
+  that run, while a deployable actor must never consume critic-only inputs.
+- Stock SpireNet's critic receives hidden draw order through its CRIT side
+  input. It does not receive future relic or prepared-encounter records.
+- Teacher actors consume private tokens in the Transformer, so the detached
+  critic tower sees those states too.
+- Public actors use `critic_private_tokens`: a dedicated trainable encoder
+  whose outputs enter only the critic tower. Unit checks require public
+  logits and value outputs to remain bit-identical with and without private
+  records, and critic gradients to train this encoder without reaching the
+  public trunk.
+- Training rollouts sample stochastically. Primary evaluation also samples
+  stochastically at temperature 1.0 with fixed, training-excluded seeds.
+- The pilot panel is eight seeds per character at Ascension 10. Final
+  evaluation should enlarge the same fixed panels before making a claim.
+
 ## Implementation completed
 
 ### v0.115 host port
@@ -396,6 +415,15 @@ are engineering tests, not experiment results.
   checkpoint. All 66 frozen tokenizer tensors are bit-identical in model and
   EMA weights; the fresh Transformer, action head, and all private-token
   encoder parameters changed. Its offline W&B run ID is `judettza`.
+- Teacher critic job `3843778` passed training: 353 decisions, 17 games, one
+  update on 273 samples. Its saved checkpoint retained all 115 frozen tensors
+  and all 31 new critic/private tensors were nonzero. The first verifier
+  assumed every trainable tensor existed in the released checkpoint; fixed,
+  then re-verified the saved checkpoint without rerunning training.
+- Direct public-actor critic job `3843880` passed: 299 decisions, 15 games,
+  one update on 259 samples, all 115 public tokenizer tensors unchanged, and
+  all 31 critic-only/private tensors trained. This exercises the real public
+  actor plus privileged critic path.
 
 ## Conservative teacher status and limits
 
