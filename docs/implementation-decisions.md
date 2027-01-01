@@ -549,6 +549,18 @@ are engineering tests, not experiment results.
   checkpoint for twelve hours at the same two-GPU allocation. This variant is warm-started,
   not the earlier cold-start/frozen-tokenizer design; both final experiment
   arms must use the same warm-public initialization.
+- Warm continuation job `3859493` failed after 51 minutes because the
+  RTX-3090 node repeatedly killed game hosts with SIGSEGV/SIGABRT and the
+  trainer then segfaulted. RSS was only 25.7 GB; the checkpoint verified and
+  W&B offline run `g13wm4tj` synced.
+- Before that node failure, the warm trajectory was strong: A0 training rose
+  from the warm model's ~79.4% to 83.05% over the last 2,000-game window;
+  the latest complete stochastic A10 evaluation reached 7/8 wins (87.5%,
+  Wilson95 52.9-97.8%), mean floor 49.0, at version 5096. This is an early
+  eight-game reading, not a final 1,000-game claim.
+- Stable-A6000 continuation job `3860700` resumes the verified warm checkpoint
+  for twelve hours with one GPU, 32 hosts, 32 CPUs, and 96 GB under
+  free-cycle QOS. The preceding RTX-3090 node is excluded from further jobs.
 
 ## Conservative teacher status and limits
 

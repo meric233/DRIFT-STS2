@@ -28,5 +28,8 @@ Teacher-path reports:
   raised; the completed four-hour two-GPU continuation is job `3856028`.
 - `ironclad-4m-warm-bench-3859238.txt`: five-minute warm-4M A0 benchmark
   with zero-gated private conditioning; 79.4% A0 wins during training.
+- Job `3859493` failed from RTX-3090 host/trainer crashes after 51 minutes,
+  but reached 83.05% A0 training wins and a 7/8 stochastic A10 eval.
+- `ironclad-4m-warm-12h-a6000-3860700.txt`: stable-A6000 continuation.
 
 Matching offline W&B runs are recorded in `docs/implementation-decisions.md`.
