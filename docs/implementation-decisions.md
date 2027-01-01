@@ -530,6 +530,25 @@ are engineering tests, not experiment results.
   `max_staleness=32`, 8 CPUs, and 96 GB RAM under free-cycle QOS. Peak RSS
   in the five-minute benchmark was 26.7 GB, so 96 GB covers expected host
   growth for the longer run.
+- The released v2.0 Ironclad 4M checkpoint (SHA-256
+  `843acad...14fc17`) reports 79.5% greedy A10 over 3,000 games. It was
+  metadata-migrated to v0.115 without changing EMA tensors.
+- Randomly appended private tokens damaged the warm policy. Zero-valued tokens
+  still changed attention normalization (KL 0.88). The final adapter pools
+  privileged records, projects them through a zero-initialized trainable gate,
+  and adds them to the Transformer conditioning vector. This is bit-identical
+  to the public warm policy at initialization and previously verified exactly
+  in unit tests.
+- Warm 4M benchmark job `3859238` passed: two RTX-3090s, two actors/64 hosts,
+  32 CPUs, 96 GB. In five minutes it collected 111,788 learned samples and
+  completed 170 A0 games with 135 wins (79.4%), matching the released model.
+  The first stochastic A10 evaluation was 4/8 wins, mean floor 48.5.
+  Kickstart teacher KL was ~0.0017 with ~94% action agreement. No public
+  weights were frozen in this warm-start variant.
+- Ironclad warm-4M continuation job uses the verified adapter checkpoint for
+  twelve hours at the same two-GPU allocation. This variant is warm-started,
+  not the earlier cold-start/frozen-tokenizer design; both final experiment
+  arms must use the same warm-public initialization.
 
 ## Conservative teacher status and limits
 

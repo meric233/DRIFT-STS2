@@ -26,5 +26,7 @@ Teacher-path reports:
   continuation, operational PASS but zero wins in 70 stochastic evaluations.
 - Two-GPU benchmark runs: job `3855880` passed after the staleness window was
   raised; the completed four-hour two-GPU continuation is job `3856028`.
+- `ironclad-4m-warm-bench-3859238.txt`: five-minute warm-4M A0 benchmark
+  with zero-gated private conditioning; 79.4% A0 wins during training.
 
 Matching offline W&B runs are recorded in `docs/implementation-decisions.md`.

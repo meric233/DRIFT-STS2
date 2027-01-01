@@ -1,0 +1,8 @@
+cpu-bind=MASK - improbablex001, task  0  0 [3034450]: mask 0xffff000000000000ffff set
+DRIFT-STS2 Ironclad 4M warm-start two-GPU A0 benchmark
+2027-01-01T17:46:07-05:00
+job_id=3859238
+hostname=improbablex001.csail.mit.edu
+git_commit=2af66900171da43bdee700c01943ded7e09274f3
+trainer_exit_code=0
+IRONCLAD_4M_WARM_BENCH_STATUS=PASS

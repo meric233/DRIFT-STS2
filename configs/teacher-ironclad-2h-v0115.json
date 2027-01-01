@@ -3,7 +3,7 @@
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
-  "duration_s": 14400.0,
+  "duration_s": 43200.0,
  "max_updates": 100000,
  "vocab": "host",
  "catalog": "host",
