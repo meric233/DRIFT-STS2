@@ -1,5 +1,5 @@
 {
-  "run_name": "drift-teacher-ironclad-v0115-cont4h-r2",
+  "run_name": "drift-teacher-ironclad-v0115-2gpu-bench",
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
@@ -277,9 +277,9 @@
   ]
  },
  "actor": {
-    "actors": 1,
+    "actors": 2,
   "device": "cuda:0",
-    "devices": [],
+    "devices": ["cuda:0", "cuda:1"],
   "use_graphs": false,
   "temperature": 1.0,
   "max_batch": 16,
@@ -393,7 +393,7 @@
  "sampling_poll_s": 30.0,
  "dashboard_interval_s": 300.0,
   "run_start": 0,
-  "resume_from": "/data/scratch/meric/DRIFT-STS2/runs/drift-teacher-ironclad-v0115-cont4h/ckpt/latest.pt",
+  "resume_from": "/data/scratch/meric/DRIFT-STS2/runs/drift-teacher-ironclad-v0115-cont4h-r2/ckpt/latest.pt",
  "migrate_public_history": false,
  "migrate_seat_symmetry": false,
  "migrate_coop_features": false,
