@@ -1,13 +1,13 @@
 #!/bin/bash
-#SBATCH --job-name=drift-ic-cont4h
+#SBATCH --job-name=drift-ic-cont4h-r2
 #SBATCH --partition=vision-pulkitag-a6000
 #SBATCH --account=vision-pulkitag-urops
 #SBATCH --qos=vision-pulkitag-urops
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=24G
+#SBATCH --mem=48G
 #SBATCH --time=04:30:00
-#SBATCH --output=reports/ppo-smoke/ironclad-teacher-cont4h-%j.txt
+#SBATCH --output=reports/ppo-smoke/ironclad-teacher-cont4h-r2-%j.txt
 
 set -uo pipefail
 ROOT="${DRIFT_REPO:-${SLURM_SUBMIT_DIR:-$(pwd)}}"
@@ -20,8 +20,8 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export PATH="$DOTNET_ROOT:$PATH"
 PYTHON="${DRIFT_PYTHON:-$ROOT/.venv/bin/python}"
 source_checkpoint="$ROOT/checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt"
-run_dir="$ROOT/runs/drift-teacher-ironclad-v0115-cont4h"
-echo "DRIFT-STS2 v0.115 Ironclad privileged teacher continuation, 4 hours"
+run_dir="$ROOT/runs/drift-teacher-ironclad-v0115-cont4h-r2"
+echo "DRIFT-STS2 v0.115 Ironclad privileged teacher continuation r2, 4 hours"
 date --iso-8601=seconds
 echo "job_id=${SLURM_JOB_ID:-unset}"
 echo "hostname=$(hostname)"
@@ -46,5 +46,5 @@ fi
 wandb_rc=$?
 echo "wandb_offline_sync_exit_code=$wandb_rc"
 if [[ $wandb_rc -ne 0 ]]; then status=1; fi
-if [[ $status -eq 0 ]]; then echo "IRONCLAD_TEACHER_CONT4H_STATUS=PASS"; else echo "IRONCLAD_TEACHER_CONT4H_STATUS=FAIL"; fi
+if [[ $status -eq 0 ]]; then echo "IRONCLAD_TEACHER_CONT4H_R2_STATUS=PASS"; else echo "IRONCLAD_TEACHER_CONT4H_R2_STATUS=FAIL"; fi
 exit "$status"
