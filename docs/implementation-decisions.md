@@ -501,6 +501,12 @@ are engineering tests, not experiment results.
   checkpoint for four hours as `runs/drift-teacher-ironclad-v0115-cont4h`.
   Final allocation is one A6000, 32 hosts, 8 CPUs, and 24 GB RAM: enough for
   measured demand plus headroom, without reserving idle resources.
+- Continuation job `3848926` was OOM-killed after 14m47s at 25.16 GB RSS,
+  above its 24 GB allocation. It had reached version 1791 with zero rollout
+  errors; the latest verified checkpoint was retained. Do not size this
+  32-host workload below 32 GB.
+- Continuation retry job `3853109` resumes that verified checkpoint for four
+  hours with the same one-A6000/32-host/8-CPU allocation and 48 GB RAM.
 
 ## Conservative teacher status and limits
 

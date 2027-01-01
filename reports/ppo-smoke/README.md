@@ -20,5 +20,7 @@ Teacher-path reports:
   `ironclad-teacher-2h-eval-v1499.json`: completed two-hour Ironclad run.
 - `silent-teacher-2h-3844383.txt`,
   `silent-teacher-2h-eval-v2141.json`: completed two-hour Silent run.
+- `ironclad-teacher-cont4h-3848926.txt`: OOM-killed 24 GB continuation;
+  retained as a resource-sizing failure record.
 
 Matching offline W&B runs are recorded in `docs/implementation-decisions.md`.
