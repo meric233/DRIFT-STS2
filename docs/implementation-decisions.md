@@ -476,6 +476,32 @@ are engineering tests, not experiment results.
   Transformer produced a weak teacher that is not ready for a claim about
   Direct versus privileged-teacher distillation.
 
+### Throughput audit and finalized continuation allocation
+
+- Public SpireNet documentation reports 25-32k samples/s for the 19M model
+  on 4x RTX 5090 with roughly 180 CPU cores and 120-240 hosts. AlphaDefect's
+  public project overview reports 6,000-10,000 decisions/s using a 4090
+  learner, a 3090 collection GPU, and a few hundred CPU game processes.
+- Our initial one-A6000 run used eight hosts and eight CPUs: Ironclad
+  produced 58.0 samples/s and 773.8 updates/h; Silent produced 81.6
+  samples/s. This is much slower than published systems because only one
+  GPU is allowed, the host fleet is much smaller, and the private-token path
+  deliberately uses generic (non-graphed, non-compiled) learner code.
+- The account/QOS rejects two-GPU requests (`QOSMaxGRESPerUser`). No
+  multi-GPU or parallel-account workaround is used.
+- One-A6000 benchmarks with the completed Ironclad checkpoint:
+  - eight hosts: 58 samples/s, 2.5-decision batches;
+  - 32 hosts, 16 CPUs, 64 GB: about 82 samples/s and 134 decisions/s;
+    peak memory 13.3 GB, average CPU 3.3 cores;
+  - 60 hosts, 16 CPUs, 32 GB: about 86 samples/s but 210 decisions/s,
+    with most extra decisions stale; RSS 17.5 GB and average CPU 4.9 cores.
+  Thirty-two hosts is the best efficiency point: 60 hosts consumes roughly
+  twice the resources for only ~5% more learned samples/s.
+- Ironclad continuation job `3848926` resumes the existing two-hour
+  checkpoint for four hours as `runs/drift-teacher-ironclad-v0115-cont4h`.
+  Final allocation is one A6000, 32 hosts, 8 CPUs, and 24 GB RAM: enough for
+  measured demand plus headroom, without reserving idle resources.
+
 ## Conservative teacher status and limits
 
 The conservative teacher path is implemented and verified on real v0.115
