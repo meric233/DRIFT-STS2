@@ -16,5 +16,9 @@ Teacher-path reports:
 - `pilot10-ironclad-3843956.txt`: sustained ten-minute throughput pilot.
 - `pilot10-eval-v11.json`, `pilot10-eval-v45.json`,
   `pilot10-eval-v87.json`: complete stochastic privileged evaluation rounds.
+- `ironclad-teacher-2h-3844382.txt`,
+  `ironclad-teacher-2h-eval-v1499.json`: completed two-hour Ironclad run.
+- `silent-teacher-2h-3844383.txt`,
+  `silent-teacher-2h-eval-v2141.json`: completed two-hour Silent run.
 
 Matching offline W&B runs are recorded in `docs/implementation-decisions.md`.

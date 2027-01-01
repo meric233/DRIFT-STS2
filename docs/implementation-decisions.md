@@ -462,6 +462,19 @@ are engineering tests, not experiment results.
 - Both jobs retain checkpoints every 30 seconds, evaluate on their fixed
   eight-seed A10 stochastic panel every two minutes, verify the final frozen
   tokenizer, and write an offline W&B run at exit.
+- Both two-hour jobs completed successfully. Ironclad job `3844382`:
+  1,550 updates, 418,188 learned samples, 418,931 decisions, 7,289 completed
+  games, zero restarts/timeouts/errors, final offline W&B `vmduwj2l`.
+  Silent job `3844383`: 2,177 updates, 588,022 learned samples, 595,249
+  decisions, 8,674 completed games, zero restarts/timeouts/errors, final
+  offline W&B `rm4zjdhu`.
+- Both final checkpoints passed frozen-tokenizer and private/critic-tensor
+  verification, and their offline W&B sync exits succeeded.
+- The final eight-seed stochastic A10 evaluations were Ironclad version 1499:
+  0/8 wins, mean floor 7.0; Silent version 2141: 0/8 wins, mean floor 7.25.
+  This pipeline is operationally stable, but two hours from a fresh
+  Transformer produced a weak teacher that is not ready for a claim about
+  Direct versus privileged-teacher distillation.
 
 ## Conservative teacher status and limits
 
