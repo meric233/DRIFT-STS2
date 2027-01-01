@@ -545,8 +545,8 @@ are engineering tests, not experiment results.
   The first stochastic A10 evaluation was 4/8 wins, mean floor 48.5.
   Kickstart teacher KL was ~0.0017 with ~94% action agreement. No public
   weights were frozen in this warm-start variant.
-- Ironclad warm-4M continuation job uses the verified adapter checkpoint for
-  twelve hours at the same two-GPU allocation. This variant is warm-started,
+- Ironclad warm-4M continuation job `3859493` uses the verified adapter
+  checkpoint for twelve hours at the same two-GPU allocation. This variant is warm-started,
   not the earlier cold-start/frozen-tokenizer design; both final experiment
   arms must use the same warm-public initialization.
 
