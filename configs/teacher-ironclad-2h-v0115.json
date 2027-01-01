@@ -1,5 +1,5 @@
 {
-  "run_name": "drift-teacher-ironclad-4m-warm-v0115",
+  "run_name": "drift-teacher-ironclad-4m-warm-v0115-r2",
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
@@ -190,12 +190,12 @@
    "start_floor": 0
   },
   "kickstart": {
-   "teacher": "",
+    "teacher": "/data/scratch/meric/DRIFT-STS2/checkpoints/warm-start/ironclad-4m-v0115-ema.pt",
    "pi_coef": 1.0,
    "v_coef": 0.5,
    "updates": 4000,
    "phase": 1,
-   "fade_updates": 1200,
+    "fade_updates": null,
    "smooth": [
     [
      6,
