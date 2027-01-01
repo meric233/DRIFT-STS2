@@ -1,0 +1,8 @@
+cpu-bind=MASK - improbablex001, task  0  0 [3018083]: mask 0xff00000000000000ff set
+DRIFT-STS2 Ironclad two-GPU free-cycle benchmark
+2027-01-01T15:01:38-05:00
+job_id=3855880
+hostname=improbablex001.csail.mit.edu
+git_commit=17ba1264ceaa69bb5e3216e77ae30b6c127e022f
+trainer_exit_code=0
+IRONCLAD_2GPU_BENCH_STATUS=PASS

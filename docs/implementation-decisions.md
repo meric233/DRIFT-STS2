@@ -517,6 +517,19 @@ are engineering tests, not experiment results.
 - The free-cycle QOS `vision-pulkitag-free-cycles` is attached to the account
   and permits multi-GPU jobs; the one-GPU cap applies only to
   `vision-pulkitag-urops`.
+- Two-GPU benchmark job `3855880` ran on the two otherwise-idle RTX-3090s of
+  `improbablex001` under free-cycle QOS. The first run with one-actor
+  `max_staleness=4` discarded over half the samples; raising it to 16 cut
+  discards to ~16%. The corrected five-minute run consumed 33,386 samples
+  in 295 seconds (~113 samples/s) versus ~103 samples/s average on the
+  four-hour one-A6000 run, a modest ~10% gain despite two GPUs. Raw
+  decisions rose from ~126/s to ~203/s, showing the current generic
+  private-token learner remains the limiting stage.
+- Four-hour two-GPU continuation job `3856028` started from the verified
+  one-GPU checkpoint with two RTX-3090s, two actors (64 hosts total),
+  `max_staleness=32`, 8 CPUs, and 96 GB RAM under free-cycle QOS. Peak RSS
+  in the five-minute benchmark was 26.7 GB, so 96 GB covers expected host
+  growth for the longer run.
 
 ## Conservative teacher status and limits
 

@@ -24,5 +24,7 @@ Teacher-path reports:
   retained as a resource-sizing failure record.
 - `ironclad-teacher-cont4h-r2-3853109.txt`: completed four-hour Ironclad
   continuation, operational PASS but zero wins in 70 stochastic evaluations.
+- Two-GPU benchmark runs: job `3855880` passed after the staleness window was
+  raised; the completed four-hour two-GPU continuation is job `3856028`.
 
 Matching offline W&B runs are recorded in `docs/implementation-decisions.md`.
