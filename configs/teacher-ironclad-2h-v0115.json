@@ -1,5 +1,5 @@
 {
-  "run_name": "drift-teacher-ironclad-v0115-2gpu-bench",
+  "run_name": "drift-teacher-ironclad-v0115-cont4h",
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
@@ -277,9 +277,9 @@
   ]
  },
  "actor": {
-    "actors": 2,
+    "actors": 1,
   "device": "cuda:0",
-    "devices": ["cuda:0", "cuda:1"],
+    "devices": [],
   "use_graphs": false,
   "temperature": 1.0,
   "max_batch": 16,
