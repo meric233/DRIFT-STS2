@@ -26,7 +26,7 @@ echo "hostname=$(hostname)"
 echo "git_commit=$(git rev-parse HEAD 2>/dev/null || echo unavailable)"
 cd "$ROOT/third_party/spirenet/py" || exit 1
 "$PYTHON" -B -m spire.train --config "$ROOT/configs/teacher-ironclad-2h-v0115.json" \
-  --resume --duration 300 --max-updates 5000
+  --resume --duration 300 --max-updates 6000
 rc=$?
 echo "trainer_exit_code=$rc"
 if [[ $rc -eq 0 ]]; then echo "IRONCLAD_2GPU_BENCH_STATUS=PASS"; else echo "IRONCLAD_2GPU_BENCH_STATUS=FAIL"; fi
