@@ -282,7 +282,7 @@
   "devices": [],
   "use_graphs": false,
   "temperature": 1.0,
-  "max_batch": 16,
+  "max_batch": 32,
   "max_wait_ms": 5.0,
   "min_group": 1,
   "max_inflight": 1,
@@ -321,7 +321,7 @@
    "turn_cap_prob": 0.0
   },
   "fake_latency_ms": 0.0,
-    "envs_per_actor": 32,
+    "envs_per_actor": 60,
   "start_timeout": 180.0,
   "reset_timeout": 60.0,
   "step_timeout": 60.0,
