@@ -507,6 +507,16 @@ are engineering tests, not experiment results.
   32-host workload below 32 GB.
 - Continuation retry job `3853109` resumes that verified checkpoint for four
   hours with the same one-A6000/32-host/8-CPU allocation and 48 GB RAM.
+- Continuation retry job `3853109` completed all four hours: 5,513 updates,
+  1,487,265 learned samples, 1,818,469 decisions, 25,301 completed games,
+  zero errors/restarts/timeouts, peak RSS 39.7 GB, and offline W&B
+  `6xb0y6h9`. Checkpoint verification passed. Across 70 complete stochastic
+  eight-game evaluations (560 games), the policy won zero games; mean floor
+  ranged approximately 6.6-8.6. This is operationally reliable but far from
+  useful teacher strength.
+- The free-cycle QOS `vision-pulkitag-free-cycles` is attached to the account
+  and permits multi-GPU jobs; the one-GPU cap applies only to
+  `vision-pulkitag-urops`.
 
 ## Conservative teacher status and limits
 

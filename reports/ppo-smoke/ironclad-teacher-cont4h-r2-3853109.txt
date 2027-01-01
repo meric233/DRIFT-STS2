@@ -1,0 +1,61 @@
+cpu-bind=MASK - improbablex005, task  0  0 [288693]: mask 0x1d000000000000001d set
+DRIFT-STS2 v0.115 Ironclad privileged teacher continuation r2, 4 hours
+2027-01-01T10:35:24-05:00
+job_id=3853109
+hostname=improbablex005.csail.mit.edu
+git_commit=b7cee3f1b6ae7161df6c19e90c5f079db31c2231
+trainer_exit_code=0
+{
+  "fresh_action_head_changed": true,
+  "fresh_transformer_changed": true,
+  "frozen_ema_bit_identical": 115,
+  "frozen_model_bit_identical": 115,
+  "frozen_parameters": 115,
+  "new_trainable_parameters": 31,
+  "new_trainable_parameters_nonzero": 31,
+  "source": "/data/scratch/meric/DRIFT-STS2/checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt",
+  "teacher_private_tokens_nonzero": true,
+  "teacher_private_tokens_present": true,
+  "trainable_parameters_changed": 105,
+  "trained_checkpoint": "/data/scratch/meric/DRIFT-STS2/runs/drift-teacher-ironclad-v0115-cont4h-r2/ckpt/latest.pt"
+}
+verification_exit_code=0
+wandb: WARNING git root /data/scratch/meric/DRIFT-STS2/runs/drift-teacher-ironclad-v0115-cont4h-r2/wandb does not exist
+wandb: Tracking run with wandb version 0.32.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /data/scratch/meric/DRIFT-STS2/runs/drift-teacher-ironclad-v0115-cont4h-r2/wandb/wandb/offline-run-20270101_143642-6xb0y6h9
+wandb: View this run in the terminal with `wandb leet`
+wandb: WARNING URL not available in offline run
+wandb: 
+wandb: Run history:
+wandb: acting_staleness_mean ▁▅▅▁▅▅▅▅████▅█▁▅▁▅▅▅▅▅▅▁██▁▁▅▅▅▅▅▅█▅▅▅▅█
+wandb:     actor_cuda_mem_mb ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  actor_latency_ms_p50 ▃▁▂▂▃▃▆█▂▃▂▃▃▇▃▁█▁▂▂▂▂▃▆▇▄▆▅▆▂▃▅▂▄▃▂▆▂▂▂
+wandb:  actor_latency_ms_p99 ▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▃▁▁▁▁▁▁▁
+wandb:                actors ▁
+wandb:               adv_std ▅▄▅▅▇▄▄▃▄█▄▅▅▃▂▂▂▁▂▁▂▂▃▃▂▁▂▃▃▂▂▂▂▂▃▂▁▂▂▁
+wandb:            ahead_gate ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             approx_kl ▃▁▃▃▄▄▃▃▃▃▆▇▆▃▃▄█▂▃▂▁▁▆▂▃▂▄▁▂▃▃▂▃▁▂▆▃▂▃▅
+wandb:       backlog_samples ▃▁▃▂▃▅▂▁▂▃▂▄▄▇▃▅▃▆▄▂▄▃▃▄▅▄▄▁▄▁▅▅██▃▁▃▃▇▄
+wandb:            batch_mean ▃█▂▄▇▄▄▂▄▆▅▃▅▂▆▃▃▆▂▄▅▃▆▃▅▂▂▆▅▃█▄▅▄▄▂▁▂▁▄
+wandb:                   +98 ...
+wandb: 
+wandb: Run summary:
+wandb: acting_staleness_mean 1
+wandb:     actor_cuda_mem_mb 233.86523
+wandb:  actor_latency_ms_p50 215.38036
+wandb:  actor_latency_ms_p99 336.95215
+wandb:                actors 1
+wandb:               adv_std 0.00923
+wandb:            ahead_gate 0.09077
+wandb:             approx_kl 0.00594
+wandb:       backlog_samples 226
+wandb:            batch_mean 5.97959
+wandb:                   +98 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /data/scratch/meric/DRIFT-STS2/runs/drift-teacher-ironclad-v0115-cont4h-r2/wandb/wandb/offline-run-20270101_143642-6xb0y6h9
+wandb: Find logs at: /data/scratch/meric/DRIFT-STS2/runs/drift-teacher-ironclad-v0115-cont4h-r2/wandb/wandb/offline-run-20270101_143642-6xb0y6h9/logs
+6xb0y6h9
+wandb_offline_sync_exit_code=0
+IRONCLAD_TEACHER_CONT4H_R2_STATUS=PASS
