@@ -27,7 +27,7 @@ echo "git_commit=$(git rev-parse HEAD 2>/dev/null || echo unavailable)"
 cd "$ROOT/third_party/spirenet/py" || exit 1
 "$PYTHON" -B -m spire.train \
   --config "$ROOT/configs/teacher-ironclad-2h-v0115.json" \
-  --resume --duration 600 --max-updates 400
+  --resume --duration 600 --max-updates 5000
 rc=$?
 echo "trainer_exit_code=$rc"
 if [[ $rc -eq 0 ]]; then echo "IRONCLAD_THROUGHPUT_BENCHMARK_STATUS=PASS"; else echo "IRONCLAD_THROUGHPUT_BENCHMARK_STATUS=FAIL"; fi
