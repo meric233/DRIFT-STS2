@@ -264,9 +264,9 @@
   ]
  },
  "actor": {
-    "actors": 2,
+    "actors": 1,
   "device": "cuda:0",
-    "devices": ["cuda:0", "cuda:1"],
+    "devices": [],
   "use_graphs": false,
   "temperature": 1.0,
   "max_batch": 16,
@@ -323,7 +323,7 @@
   "allow_ppo_config_change": true,
   "iteration_samples": 256,
   "ring_capacity_samples": 4096,
-    "max_staleness": 32,
+    "max_staleness": 16,
   "checkpoint_interval_s": 30.0,
   "milestone_every_updates": 0,
   "micro_tokens": null,
