@@ -1,5 +1,5 @@
 {
-  "run_name": "drift-teacher-ironclad-v0115-cont4h-2gpu",
+  "run_name": "drift-teacher-ironclad-4m-warm-v0115",
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
@@ -40,34 +40,21 @@
   "second_boss_table": true,
   "rules_mode": "free",
   "mask_dominated_potion_discard": false,
-  "mask_reward_relic_before_card": true,
-  "known_draw_positions": true,
-  "structured_obs": true,
-  "public_inputs_v2": true
+  "mask_reward_relic_before_card": false
  },
  "model": {
-  "preset": "19m",
+  "preset": "4m",
   "override": {
-   "d_model": 384,
-   "n_layers": 8,
-   "n_heads": 8,
-   "d_ff": 1536,
-   "d_id": 96,
+   "d_model": 224,
+   "n_layers": 4,
+   "n_heads": 7,
+   "d_ff": 896,
+   "d_id": 64,
    "d_cond": 64,
    "d_static": 128,
    "init_std": 0.02,
    "id_dropout": 0.0,
    "seat_symmetry": true,
-   "value_bins": 51,
-   "value_vmin": -0.5,
-   "value_vmax": 2.5,
-   "value_sigma": 0.05,
-   "relic_mech": true,
-   "class_mech": true,
-   "tactical_mech": true,
-   "plan_slots": 1,
-   "structured_obs": true,
-   "public_inputs_v2": true,
    "private_tokens": 192,
    "critic": {
     "d": 224,
@@ -259,7 +246,7 @@
   ],
   "ascensions": [
    [
-    10,
+       0,
     1.0
    ]
   ],
@@ -269,7 +256,7 @@
     "IRONCLAD",
     [
      [
-      10,
+        0,
       1.0
      ]
     ]
@@ -288,7 +275,7 @@
   "max_inflight": 1,
   "report_interval": 5.0,
   "weight_poll_interval": 0.2,
-  "reset_flags": 15131,
+  "reset_flags": 795,
   "max_episode_decisions": 0,
   "pile_cap": 0,
   "priority": "",
@@ -393,7 +380,6 @@
  "sampling_poll_s": 30.0,
  "dashboard_interval_s": 300.0,
   "run_start": 0,
-  "resume_from": "/data/scratch/meric/DRIFT-STS2/runs/drift-teacher-ironclad-v0115-cont4h-r2/ckpt/latest.pt",
  "migrate_public_history": false,
  "migrate_seat_symmetry": false,
  "migrate_coop_features": false,
@@ -403,6 +389,6 @@
  "migrate_rules": false,
  "rules_free": false,
  "reset_seat_symmetry_optimizer": false,
- "drift_tokenizer_checkpoint": "/data/scratch/meric/DRIFT-STS2/checkpoints/v0115/IRONCLAD-S49-v41954-ema.pt",
+  "drift_warm_start_checkpoint": "/data/scratch/meric/DRIFT-STS2/checkpoints/warm-start/ironclad-4m-v0115-ema.pt",
  "drift_private_pack": "/data/scratch/meric/DRIFT-STS2/artifacts/teacher-pack-ironclad.npz"
 }
