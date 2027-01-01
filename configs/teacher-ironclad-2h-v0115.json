@@ -1,5 +1,5 @@
 {
-  "run_name": "drift-teacher-ironclad-v0115-2gpu-bench",
+  "run_name": "drift-teacher-ironclad-v0115-2gpu-bench-r2",
  "run_root": "/data/scratch/meric/DRIFT-STS2/runs",
  "topology": "processes",
  "seed": 20261490,
@@ -336,7 +336,7 @@
   "allow_ppo_config_change": true,
   "iteration_samples": 256,
   "ring_capacity_samples": 4096,
-  "max_staleness": 4,
+    "max_staleness": 16,
   "checkpoint_interval_s": 30.0,
   "milestone_every_updates": 0,
   "micro_tokens": null,
