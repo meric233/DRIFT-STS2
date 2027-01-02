@@ -561,6 +561,14 @@ are engineering tests, not experiment results.
 - Stable-A6000 continuation job `3860700` resumes the verified warm checkpoint
   for twelve hours with one GPU, 32 hosts, 32 CPUs, and 96 GB under
   free-cycle QOS. The preceding RTX-3090 node is excluded from further jobs.
+- Live status at 2027-01-01 22:58 EST for stable-A6000 job `3860700`:
+  4h08m into the current continuation, version 22,407, 5.85M learned
+  samples, 6.29M decisions, zero new actor restarts/errors, RSS 19.8 GB.
+  A0 training's last 2,000-game window reached 95.45% wins (overall 6,592 /
+  7,005 = 94.1%). The stochastic A10 eight-game evaluations remain noisy
+  (recent readings 25-75%, latest 4/8); a larger fixed-panel evaluation is
+  required before claiming A10 improvement.
+- Reauthentication commands are kept in the workspace at `REFRESH_SSH.txt`.
 
 ## Conservative teacher status and limits
 
